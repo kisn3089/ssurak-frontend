@@ -9,7 +9,7 @@ import { formatBusinessMinute } from "@utils/formatClockFromMinutes";
 import { Trash2 } from "lucide-react";
 import { HourGroup, HourGroupsAction } from "../utils/hour-groups";
 import DayChips from "./DayChips";
-import TimeRangeSlider from "./TimeRangeSlider";
+import TimeRangeSlider from "../../components/time/TimeRangeSlider";
 
 type HourGroupCardProps = {
   group: HourGroup;

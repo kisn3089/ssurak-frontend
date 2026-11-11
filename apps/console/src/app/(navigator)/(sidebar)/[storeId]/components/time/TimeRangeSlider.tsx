@@ -2,13 +2,15 @@
 
 import { Slider } from "@ssurak/ui/components/forms/slider";
 import { formatBusinessMinute } from "@utils/formatClockFromMinutes";
-import { MINUTE_STEP } from "../utils/hour-groups";
+import { MINUTE_STEP } from "./minute-step";
 
 type TimeRangeSliderProps = {
   min: number;
   max: number;
   value: [number, number];
   onChange: (value: [number, number]) => void;
+  /** 드래그를 놓았을 때(키보드는 매 입력) 한 번 호출된다. 서버에 바로 저장하는 곳에서 쓴다. */
+  onCommit?: (value: [number, number]) => void;
   /** 두 thumb의 접근성 이름. 예: ["오픈 시각", "마감 시각"] */
   thumbLabels: [string, string];
   /** 슬라이더 아래 눈금. 생략하면 표시하지 않는다. */
@@ -22,6 +24,7 @@ export default function TimeRangeSlider({
   max,
   value,
   onChange,
+  onCommit,
   thumbLabels,
   ticks,
   disabled,
@@ -36,6 +39,10 @@ export default function TimeRangeSlider({
         value={value}
         onValueChange={([start, end]) => {
           if (start !== undefined && end !== undefined) onChange([start, end]);
+        }}
+        onValueCommit={([start, end]) => {
+          if (start !== undefined && end !== undefined)
+            onCommit?.([start, end]);
         }}
         disabled={disabled}
         thumbProps={(index) => ({

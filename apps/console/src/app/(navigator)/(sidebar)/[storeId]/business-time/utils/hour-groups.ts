@@ -4,6 +4,7 @@ import {
   StoreBusinessHour,
 } from "@ssurak/api/types/businessHour/businessHour.interface";
 import { formatBusinessMinute } from "@utils/formatClockFromMinutes";
+import { MINUTE_STEP } from "../../components/time/minute-step";
 
 /**
  * 같은 시간으로 영업하는 요일 묶음. 화면은 그룹 단위로 편집하고, 서버에는 요일별 행으로 저장한다.
@@ -23,8 +24,7 @@ export type HourGroup = {
 export const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6] as const;
 export const DAY_NAMES = ["일", "월", "화", "수", "목", "금", "토"] as const;
 
-/** 슬라이더 이동 단위(분) */
-export const MINUTE_STEP = 10;
+export { MINUTE_STEP };
 
 const DEFAULT_OPEN_MINUTE = 11 * 60;
 const DEFAULT_CLOSE_MINUTE = 21 * 60;
