@@ -10,7 +10,7 @@ import {
 } from "./httpCategory";
 import { HttpAxiosError } from "../../axios/http";
 import { buildPendingCategory, isPendingCategoryId } from "./pendingCategory";
-import { isCategoryOrderMismatch } from "./httpCategoryErrors";
+import { hasHttpErrorCode } from "../../axios/httpError";
 import { isSameOrder, syncDraftOrder } from "../../../utils/reorder";
 
 type CategoryMutationOptions = {
@@ -122,7 +122,11 @@ export default function useCategoryMutation(
     onError: (error, variables, context) => {
       rollbackMenus(error, variables, context);
 
-      if (!variables.isRetry && isCategoryOrderMismatch(error)) {
+      // "요청이 틀렸다"가 아니라 "들고 있던 목록이 낡았다"는 신호라 최신 목록으로 한 번 다시 시도한다.
+      if (
+        !variables.isRetry &&
+        hasHttpErrorCode(error, "CATEGORY_ORDER_MISMATCH")
+      ) {
         void retryReorderWithFreshOrder(
           variables.reorderCategoriesPayload.categoryIds
         );

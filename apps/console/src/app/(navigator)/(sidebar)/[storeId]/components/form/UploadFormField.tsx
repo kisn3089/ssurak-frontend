@@ -1,5 +1,6 @@
 "use client";
 
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import { Control, Controller, FieldPath, FieldValues } from "react-hook-form";
 import ErrorMessage from "./ErrorMessage";
 import { Field } from "@ssurak/ui/components/forms/field";
@@ -48,13 +49,10 @@ export default function UploadFormField<Payload extends FieldValues>({
           setFileName(file.name);
           onChange(media.imageKey);
         },
-        onError: (error) => {
-          if (error.response?.data?.message) {
-            toast.error(error.response.data.message);
-          } else {
-            toast.error("썸네일 업로드에 실패했습니다.");
-          }
-        },
+        onError: (error) =>
+          toast.error(
+            getHttpErrorMessage(error, "썸네일 업로드에 실패했습니다.")
+          ),
       }
     );
   };

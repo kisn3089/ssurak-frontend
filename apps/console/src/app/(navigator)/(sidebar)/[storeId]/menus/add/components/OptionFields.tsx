@@ -1,8 +1,7 @@
 "use client";
 
-import { httpMenuOptionErrors } from "@ssurak/api/core/store/menu/option/httpMenuOptionErrors";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import { MenuOptionGroup } from "@ssurak/api/types/menu/menuOptions.interface";
-import { isAxiosError } from "axios";
 import { useEffect, useState } from "react";
 import { FormState, useForm } from "react-hook-form";
 import ButtonTransDrag from "../../../components/ButtonTransDrag";
@@ -161,13 +160,7 @@ export default function OptionFields({
 
       setIsSheetOpen(false);
     } catch (error) {
-      if (isAxiosError(error)) {
-        setServerError(
-          option
-            ? httpMenuOptionErrors.patch(error)
-            : httpMenuOptionErrors.post(error)
-        );
-      }
+      setServerError(getHttpErrorMessage(error));
       // 여러 요청으로 나뉘어 나가므로 중간에 끊겼을 수 있다. 서버 상태를 다시 읽어 맞춘다.
       await invalidateOptions?.();
     }
@@ -190,9 +183,7 @@ export default function OptionFields({
     try {
       await deleteOptionCallback?.(option.publicId);
     } catch (error) {
-      if (isAxiosError(error)) {
-        setServerError(httpMenuOptionErrors.delete(error));
-      }
+      setServerError(getHttpErrorMessage(error));
     }
   };
 

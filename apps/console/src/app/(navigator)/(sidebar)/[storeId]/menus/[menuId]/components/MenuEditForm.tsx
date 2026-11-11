@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import FormErrorWithRetry from "../../../components/FormErrorWithRetry";
 import MenuForm from "../../components/MenuForm";
 import useMenuMutation from "@ssurak/api/core/store/menu/useMenuMutation";
-import { httpMenuErrors } from "@ssurak/api/core/store/menu/httpMenuErrors";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import {
   MenuFormValues,
   MenuSubmitContext,
@@ -110,7 +110,7 @@ export default function MenuEditForm() {
   };
 
   const errorMessage = updateMenu.error
-    ? httpMenuErrors.patch(updateMenu.error)
+    ? getHttpErrorMessage(updateMenu.error)
     : undefined;
 
   const {

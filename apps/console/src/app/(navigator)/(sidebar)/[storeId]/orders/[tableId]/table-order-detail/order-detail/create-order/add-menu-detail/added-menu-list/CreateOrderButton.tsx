@@ -1,9 +1,9 @@
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import useOrderByTable from "@ssurak/api/core/order/order/useOrderByTable.mutate";
 import RequestButton from "@ssurak/ui/components/buttons/RequestButton";
 import { useParams } from "next/navigation";
 import { useCreateOrderContext } from "../../CreateOrderProvider";
 import { toast } from "@ssurak/ui/components/sonner";
-import { isAxiosError } from "axios";
 import { transCurrencyFormat } from "@ssurak/ui/utils/menu/priceFormatter";
 
 export type CloseDialogProps = {
@@ -37,11 +37,14 @@ export default function CreateOrderButton({ closeDialog }: CloseDialogProps) {
       closeDialog();
       clearAddedMenus();
     } catch (error: unknown) {
-      let message = "주문 생성에 실패했습니다. 다시 시도해 주세요.";
-      if (isAxiosError(error) && error.response) {
-        message = `${error.response.data.details ? `${error.response.data.details} - ` : ""}${error.response.data.message}`;
-      }
-      toast.error(message, { position: "top-center" });
+      // 품절·필수 옵션 누락처럼 서버가 이유를 문장으로 알려준다.
+      toast.error(
+        getHttpErrorMessage(
+          error,
+          "주문 생성에 실패했습니다. 다시 시도해 주세요."
+        ),
+        { position: "top-center" }
+      );
     }
   };
 

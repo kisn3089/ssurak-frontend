@@ -18,7 +18,7 @@ import MultiUploadedLayout from "./MultiUploadedLayout";
 import FailedImageList from "./FailedImageList";
 import ControllerFooter from "./ControllerFooter";
 import useMenuDraftMutation from "@ssurak/api/core/store/menu/draft/useMenuDraftMutation";
-import { httpMenuDraftErrors } from "@ssurak/api/core/store/menu/draft/httpMenuDraftErrors";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import { useParams, useRouter } from "next/navigation";
 import useExtractionStep from "../hooks/useExtractionStep";
 import ResetUploader from "./ResetUploader";
@@ -99,7 +99,7 @@ export default function MultipleImageUploader() {
           router.push(`/${storeId}/menus/bulk?draftId=${draftId}`);
         },
         onError: (error) => {
-          toast.error(httpMenuDraftErrors.post(error));
+          toast.error(getHttpErrorMessage(error));
         },
       }
     );

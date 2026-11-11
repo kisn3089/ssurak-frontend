@@ -1,4 +1,4 @@
-import { httpMenuOptionErrors } from "@ssurak/api/core/store/menu/option/httpMenuOptionErrors";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import useMenuOptionMutation from "@ssurak/api/core/store/menu/option/useMenuOptionMutation";
 import {
   CreateMenuOptionPayload,
@@ -14,7 +14,7 @@ export default function useBuildOptionMutateCallback(
   menuId: string
 ) {
   const mutations = useMenuOptionMutation(storeId, {
-    onReorderError: (error) => toast.error(httpMenuOptionErrors.reorder(error)),
+    onReorderError: (error) => toast.error(getHttpErrorMessage(error)),
   });
 
   const createOption = async (payload: CreateMenuOptionPayload) => {

@@ -10,7 +10,10 @@ import { OrderWithItemsResponse } from "@ssurak/api/types/order/order.interface"
 import { UseMutationResult } from "@tanstack/react-query";
 import { toast, toastByLevel } from "@ssurak/ui/components/sonner";
 import { useParams, useRouter } from "next/navigation";
-import { AxiosError, isAxiosError } from "axios";
+import {
+  getHttpErrorMessage,
+  hasHttpErrorCode,
+} from "@ssurak/api/core/axios/httpError";
 
 type CartState = {
   menus: CartItem[];
@@ -72,9 +75,7 @@ export default function CartProvider({
         toastByLevel(notice.level, notice.message.customer);
       }
     } catch (error: unknown) {
-      if (error instanceof AxiosError) {
-        toast.error("수량 변경에 실패했습니다.");
-      }
+      toast.error(getHttpErrorMessage(error, "수량 변경에 실패했습니다."));
     }
   };
 
@@ -84,15 +85,13 @@ export default function CartProvider({
       toast.success("주문이 완료되었습니다 🎉");
       router.push(`/stores/${storeId}`);
     } catch (error: unknown) {
-      if (
-        isAxiosError(error) &&
-        error.response?.data?.code === "CART_IS_EMPTY"
-      ) {
+      if (hasHttpErrorCode(error, "CART_IS_EMPTY")) {
         // silent fail: 주문이 이미 완료된 경우 websocket notice를 통해 사용자에게 알려진다. 성공으로 간주
         router.push(`/stores/${storeId}`);
         return;
       }
-      toast.error("주문 생성에 실패했습니다.");
+      // 영업시간 외 주문(STORE_CLOSED), 품절 옵션 등 거절 사유를 서버 문장으로 알려준다.
+      toast.error(getHttpErrorMessage(error, "주문 생성에 실패했습니다."));
       throw error;
     }
   };
@@ -106,11 +105,7 @@ export default function CartProvider({
     try {
       await cartMutate.remove.mutateAsync(menuId);
     } catch (error: unknown) {
-      let errorMessage = "메뉴 삭제에 실패했습니다.";
-      if (error instanceof AxiosError && error.response?.status === 404) {
-        errorMessage = "해당 메뉴를 찾을 수 없습니다.";
-      }
-      toast.error(errorMessage);
+      toast.error(getHttpErrorMessage(error, "메뉴 삭제에 실패했습니다."));
     }
   };
 

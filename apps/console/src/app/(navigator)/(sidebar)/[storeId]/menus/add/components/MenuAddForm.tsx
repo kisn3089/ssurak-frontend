@@ -9,7 +9,7 @@ import useMenuMutation from "@ssurak/api/core/store/menu/useMenuMutation";
 import { CreateMenuPayload } from "@ssurak/api/schemas/model/menu.schema";
 import MenuForm from "../../components/MenuForm";
 import FormErrorWithRetry from "../../../components/FormErrorWithRetry";
-import { httpMenuErrors } from "@ssurak/api/core/store/menu/httpMenuErrors";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import useDragSort, {
   reorder,
   resolveDropEdge,
@@ -99,7 +99,7 @@ export default function MenuAddForm() {
   };
 
   const errorMessage = createMenu.error
-    ? httpMenuErrors.post(createMenu.error)
+    ? getHttpErrorMessage(createMenu.error)
     : undefined;
 
   return (

@@ -5,7 +5,6 @@ import EntityListView, {
   EntityRow,
 } from "../../components/table-view/table/EntityListView";
 import useTableMutation from "@ssurak/api/core/store/table/useTableMutation";
-import { httpTableErrors } from "@ssurak/api/core/store/table/httpTableErrors";
 import { useParams } from "next/navigation";
 import { activeBadge } from "../../components/table-view/table/activate-badge.const";
 
@@ -52,7 +51,6 @@ export default function TableListView({
       hrefPrefix={hrefPrefix}
       toastPrefix={toastPrefix}
       mutation={{ updateActivate, deleteAction }}
-      httpErrors={httpTableErrors}
       activeBadge={activeBadge(["활성화", "비활성화"])}
     />
   );
