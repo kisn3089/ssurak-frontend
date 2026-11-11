@@ -4,6 +4,7 @@ import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import useClosureMutation from "@ssurak/api/core/store/businessHour/useClosureMutation";
 import { MINUTES_PER_DAY } from "@ssurak/api/types/businessHour/businessHour.interface";
 import { Button } from "@ssurak/ui/components/buttons/button";
+import { DatePicker } from "@ssurak/ui/components/forms/date-picker";
 import { Input } from "@ssurak/ui/components/forms/input";
 import { Label } from "@ssurak/ui/components/forms/label";
 import { Card, CardContent } from "@ssurak/ui/components/layouts/card";
@@ -11,6 +12,7 @@ import { toast } from "@ssurak/ui/components/sonner";
 import { formatBusinessMinute } from "@utils/formatClockFromMinutes";
 import FormSubmitLabel from "../../components/form/FormSubmitLabel";
 import TimeRangeSlider from "../../components/time/TimeRangeSlider";
+import { toLocalDate } from "../utils/business-date";
 import {
   ClosureDraft,
   draftError,
@@ -30,7 +32,7 @@ type AddClosureCardProps = {
   specialHoursFor: (
     date: string
   ) => Pick<ClosureDraft, "openMinute" | "closeMinute">;
-  dateInputRef: React.Ref<HTMLInputElement>;
+  dateInputRef: React.Ref<HTMLButtonElement>;
 };
 
 const REASON_MAX_LENGTH = 100;
@@ -49,6 +51,8 @@ export default function AddClosureCard({
   const error = draftError(draft, { today, registeredDates });
   const isPending = createClosure.isPending;
   const canSubmit = draft.date !== "" && !error && !isPending;
+
+  const registeredDays = [...registeredDates].map(toLocalDate);
 
   const update = (patch: Partial<ClosureDraft>) =>
     onDraftChange({ ...draft, ...patch });
@@ -81,22 +85,33 @@ export default function AddClosureCard({
             </span>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-[12rem_1fr]">
+          <div className="grid gap-4 sm:grid-cols-[15rem_1fr]">
             <div className="grid gap-2">
               <Label htmlFor="closure-date" className="font-bold">
                 날짜
                 <span className="ml-0.5 text-red-500">*</span>
               </Label>
-              <Input
+              <DatePicker
                 ref={dateInputRef}
                 id="closure-date"
-                type="date"
-                min={today}
                 value={draft.date}
-                onChange={(event) => update({ date: event.target.value })}
+                onChange={(date) => update({ date })}
+                // 지난 날짜와 이미 등록된 날은 고를 수 없게 막는다(등록된 날은 취소선으로 구분).
+                disabledDays={[
+                  { before: toLocalDate(today) },
+                  ...registeredDays,
+                ]}
+                modifiers={{ registered: registeredDays }}
+                modifiersClassNames={{ registered: "line-through" }}
+                footer={
+                  registeredDays.length > 0 && (
+                    <p className="px-1 pt-2 text-xs text-muted-foreground">
+                      취소선 날짜는 이미 임시 휴무가 등록된 날입니다.
+                    </p>
+                  )
+                }
                 aria-invalid={!!error}
                 disabled={isPending}
-                className="h-11"
               />
             </div>
             <div className="grid gap-2">

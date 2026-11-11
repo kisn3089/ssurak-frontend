@@ -53,7 +53,7 @@ export default function ClosuresView() {
   );
 
   const [draft, setDraft] = useState<ClosureDraft>(() => emptyDraft(cutoff));
-  const dateInputRef = useRef<HTMLInputElement>(null);
+  const dateInputRef = useRef<HTMLButtonElement>(null);
 
   const closures = closuresQuery.data ?? [];
   const upcoming = closures

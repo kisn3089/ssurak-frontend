@@ -49,6 +49,12 @@ export function shiftDate(dateKey: string, days: number): string {
   );
 }
 
+/** "YYYY-MM-DD" → 로컬 자정 Date. 달력 컴포넌트에 넘길 때 쓴다(시간대를 거치지 않아 날짜가 밀리지 않는다). */
+export function toLocalDate(dateKey: string): Date {
+  const { year, month, day } = parseDateKey(dateKey);
+  return new Date(year, month - 1, day);
+}
+
 /** 0=일 ~ 6=토 */
 export function dayOfWeekOf(dateKey: string): number {
   const { year, month, day } = parseDateKey(dateKey);
