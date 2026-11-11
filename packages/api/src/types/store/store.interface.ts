@@ -8,7 +8,6 @@ export interface Store {
   phone: string | null;
   address: string;
   addressDetail: string | null;
-  businessHours: string | null;
   description: string | null;
   isPaused: boolean;
   /** 주문 접수 시 고객에게 노출할 안내 메시지 */

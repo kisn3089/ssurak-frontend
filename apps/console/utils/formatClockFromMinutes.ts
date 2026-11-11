@@ -8,3 +8,12 @@ export function formatClockFromMinutes(minutes: number): string {
   const minute = minutesInDay % 60;
   return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
 }
+
+/**
+ * 영업시간 표시용. 자정을 넘기는 마감(1560)은 "다음 날 02:00"처럼 날짜가 바뀐 걸 드러낸다.
+ * 백엔드 오류 메시지의 표기와 같다.
+ */
+export function formatBusinessMinute(minutes: number): string {
+  const clock = formatClockFromMinutes(minutes);
+  return minutes >= 1440 ? `다음 날 ${clock}` : clock;
+}

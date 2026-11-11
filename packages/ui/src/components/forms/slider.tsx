@@ -5,9 +5,14 @@ import { Slider as SliderPrimitive } from "radix-ui";
 
 import { cn } from "@ssurak/ui/lib/utils";
 
+type ThumbProps = React.ComponentProps<typeof SliderPrimitive.Thumb>;
+
 type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
-  /** 모든 thumb에 공통으로 붙일 속성. 접근성 이름(`aria-labelledby`)·값 텍스트(`aria-valuetext`)를 넘길 때 쓴다. */
-  thumbProps?: React.ComponentProps<typeof SliderPrimitive.Thumb>;
+  /**
+   * thumb에 붙일 속성. 접근성 이름(`aria-label`)·값 텍스트(`aria-valuetext`)를 넘길 때 쓴다.
+   * 범위 슬라이더처럼 thumb마다 이름이 달라야 하면 index를 받는 함수로 넘긴다.
+   */
+  thumbProps?: ThumbProps | ((index: number) => ThumbProps);
 };
 
 function Slider({
@@ -47,17 +52,21 @@ function Slider({
           className="absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
         />
       </SliderPrimitive.Track>
-      {values.map((_, index) => (
-        <SliderPrimitive.Thumb
-          data-slot="slider-thumb"
-          key={index}
-          {...thumbProps}
-          className={cn(
-            "block size-5 shrink-0 cursor-grab rounded-full border border-primary bg-background shadow-sm ring-ring/50 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden active:cursor-grabbing disabled:pointer-events-none disabled:opacity-50",
-            thumbProps?.className
-          )}
-        />
-      ))}
+      {values.map((_, index) => {
+        const props =
+          typeof thumbProps === "function" ? thumbProps(index) : thumbProps;
+        return (
+          <SliderPrimitive.Thumb
+            data-slot="slider-thumb"
+            key={index}
+            {...props}
+            className={cn(
+              "block size-5 shrink-0 cursor-grab rounded-full border border-primary bg-background shadow-sm ring-ring/50 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden active:cursor-grabbing disabled:pointer-events-none disabled:opacity-50",
+              props?.className
+            )}
+          />
+        );
+      })}
     </SliderPrimitive.Root>
   );
 }
