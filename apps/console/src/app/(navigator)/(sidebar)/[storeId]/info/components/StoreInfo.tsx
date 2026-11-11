@@ -16,6 +16,8 @@ export default function StoreInfo({
   register,
   disabled,
 }: StoreInfoProps) {
+  "use no memo";
+
   const { errors } = useFormState({ control, name: ["name", "phone"] });
 
   return (

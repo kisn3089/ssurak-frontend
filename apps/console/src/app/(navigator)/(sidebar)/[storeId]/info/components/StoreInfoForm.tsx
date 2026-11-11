@@ -27,6 +27,10 @@ import StoreInfo from "./StoreInfo";
 const CUTOFF_CONFLICT_CODE = "BUSINESS_HOURS_OUT_OF_RANGE";
 
 export default function StoreInfoForm() {
+  // React Compiler가 register()·폼 상태 구독 결과를 메모이즈하면, 저장 성공 후 reset()으로
+  // 필드가 다시 등록돼도 예전 등록값을 쥔 채 입력이 폼에 반영되지 않는다(TableForm과 같은 이유).
+  "use no memo";
+
   const { storeId } = useParams<{ storeId: string }>();
   const { data: store } = useSuspenseWithAuth<Store>(`/stores/v1/${storeId}`);
   const { partialUpdate } = useStoreMutation(storeId);
@@ -58,7 +62,8 @@ export default function StoreInfoForm() {
     partialUpdate.mutate(updateStorePayload, {
       onSuccess: (updatedStore) => {
         reset(toStoreInfoFormValues(updatedStore));
-        toast.success("매장 정보를 저장했습니다.");
+        // 기본 위치(하단)는 하단 고정 저장 바의 버튼을 가려 토스트가 떠 있는 동안 저장·되돌리기를 누를 수 없다.
+        toast.success("매장 정보를 저장했습니다.", { position: "top-center" });
       },
       onError: (error) => {
         // 경계 충돌은 다시 시도해도 같은 결과라서 재시도 배너 대신 슬라이더 아래에 붙인다.
@@ -94,7 +99,10 @@ export default function StoreInfoForm() {
       />
 
       <div className="sticky bottom-4 flex items-center gap-x-3 rounded-2xl border bg-background/95 p-3 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/80">
-        <p aria-live="polite" className="pl-1 text-sm text-muted-foreground">
+        <p
+          aria-live="polite"
+          className="sr-only pl-1 text-sm text-muted-foreground sm:not-sr-only"
+        >
           {isDirty
             ? "저장하지 않은 변경 사항이 있습니다."
             : "모든 변경 사항이 저장되었습니다."}

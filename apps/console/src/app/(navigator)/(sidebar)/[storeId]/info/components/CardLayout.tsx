@@ -19,7 +19,7 @@ export default function CardLayout({
 }: CardLayoutProps) {
   return (
     <Card>
-      <CardHeader className="p-4 flex items-baseline gap-x-2">
+      <CardHeader className="flex items-baseline gap-x-2 px-6 pt-6 pb-4">
         <CardTitle className="text-lg">{title}</CardTitle>
         {description && <CardDescription>{description}</CardDescription>}
       </CardHeader>
