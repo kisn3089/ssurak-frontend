@@ -37,8 +37,8 @@ describe("getHttpErrorMessage", () => {
   });
 
   it("응답에 message가 없거나 비어 있으면 넘긴 fallback을 쓴다", () => {
-    expect(getHttpErrorMessage(serverError({}), "저장하지 못했어요.")).toBe(
-      "저장하지 못했어요."
+    expect(getHttpErrorMessage(serverError({}), "저장하지 못했습니다.")).toBe(
+      "저장하지 못했습니다."
     );
     expect(getHttpErrorMessage(serverError({ message: "  " }))).toBe(
       HTTP_ERROR_FALLBACK_MESSAGE
@@ -47,10 +47,10 @@ describe("getHttpErrorMessage", () => {
 
   it("응답 없이 끊긴 요청은 네트워크·타임아웃 안내를 프론트가 만든다", () => {
     expect(getHttpErrorMessage(networkError("ERR_NETWORK"))).toBe(
-      "서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요."
+      "서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요."
     );
     expect(getHttpErrorMessage(networkError("ECONNABORTED"))).toBe(
-      "서버 응답이 늦어지고 있어요. 잠시 후 다시 시도해 주세요."
+      "서버 응답이 늦어지고 있습니다. 잠시 후 다시 시도해 주세요."
     );
   });
 

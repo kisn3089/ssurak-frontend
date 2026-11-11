@@ -85,7 +85,7 @@ export default function SignInFormCard() {
             href="#"
             className="ml-auto inline-block text-xs underline-offset-4 hover:underline"
           >
-            비밀번호를 잊으셨나요?
+            비밀번호를 잊으셨습니까?
           </Link>
         </div>
       </CardFooter>

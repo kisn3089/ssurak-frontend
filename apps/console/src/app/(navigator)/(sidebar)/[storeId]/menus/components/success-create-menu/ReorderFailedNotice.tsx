@@ -13,7 +13,7 @@ export default function ReorderFailedNotice({
     >
       <TriangleAlert size={16} className="mt-0.5 shrink-0" />
       <p className="text-xs leading-relaxed">
-        {`메뉴는 ${actionText}됐지만 정렬 순서는 저장하지 못했어요.`}
+        {`메뉴는 ${actionText}되었지만 정렬 순서는 저장하지 못했습니다.`}
         <br />
         메뉴 목록에서 순서를 다시 정렬해 주세요.
       </p>

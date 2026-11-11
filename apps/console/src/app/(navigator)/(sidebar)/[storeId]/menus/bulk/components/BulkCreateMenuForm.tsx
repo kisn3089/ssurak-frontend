@@ -69,7 +69,7 @@ export default function BulkCreateMenuForm() {
       { bulkCreateMenusPayload: { items: bulkItems, draftId: draft?.draftId } },
       {
         onSuccess: (created) => {
-          toast.success(`메뉴 ${created.length}개를 등록했어요.`);
+          toast.success(`메뉴 ${created.length}개를 등록했습니다.`);
           if (!draft) clearLocalDraft();
           revalidateMenuDrafts(storeId);
           router.push(`/${storeId}/menus`);

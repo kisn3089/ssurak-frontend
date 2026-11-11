@@ -54,7 +54,7 @@ const notifySubscribeFailure = (storeId: string, reason: string): void => {
   console.warn(
     `[realtime] subscribe:admin 실패 (store=${storeId}, reason=${reason})`
   );
-  toast.error("실시간 주문 알림 연결에 실패했어요.", {
+  toast.error("실시간 주문 알림 연결에 실패했습니다.", {
     duration: Infinity,
     closeButton: true,
     action: {

@@ -72,7 +72,7 @@ export default function TableEditForm() {
       formSubmit={formSubmit}
     >
       <FormErrorWithRetry
-        title={`테이블을 수정하지 못했어요.`}
+        title={`테이블을 수정하지 못했습니다.`}
         errorMessage={errorMessage}
       />
     </TableForm>

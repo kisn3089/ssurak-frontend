@@ -19,7 +19,7 @@ export default function SuccessDialogHeader({
         <SuccessCheck />
       </div>
       <DialogTitle className="text-center font-bold animate-tzRiseFast">
-        {`메뉴가 ${actionText}되었어요`}
+        {`메뉴가 ${actionText}되었습니다`}
       </DialogTitle>
       <DialogDescription
         style={{ animationDelay: "0.16s" }}

@@ -150,7 +150,7 @@ export default function MenuEditForm() {
       options={mergePreviewOptions(options ?? [], draftIds, drafts)}
       renderError={
         <FormErrorWithRetry
-          title={`메뉴를 수정하지 못했어요.`}
+          title={`메뉴를 수정하지 못했습니다.`}
           errorMessage={errorMessage}
         />
       }

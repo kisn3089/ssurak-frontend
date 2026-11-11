@@ -77,8 +77,8 @@ export default function BusinessDayCutoffField({
 
             <FieldDescription>
               이 시각 이전에 들어온 주문은 전날 영업일로 묶이고, 주문번호도 이
-              시각에 다시 1번부터 시작해요. 영업시간은 이 시각부터 24시간 안에
-              있어야 해요.
+              시각에 다시 1번부터 시작합니다. 영업시간은 이 시각부터 24시간 안에
+              있어야 합니다.
             </FieldDescription>
             <ErrorMessage errorMessage={fieldState.error?.message} />
           </div>

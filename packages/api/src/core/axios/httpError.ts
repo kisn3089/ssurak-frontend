@@ -12,19 +12,19 @@ import { isAxiosError } from "axios";
  * `hasHttpErrorCode`로 `code`를 확인한다.
  */
 export const HTTP_ERROR_FALLBACK_MESSAGE =
-  "요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.";
+  "요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.";
 
 const NETWORK_ERROR_MESSAGE =
-  "서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.";
+  "서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.";
 
 const TIMEOUT_ERROR_MESSAGE =
-  "서버 응답이 늦어지고 있어요. 잠시 후 다시 시도해 주세요.";
+  "서버 응답이 늦어지고 있습니다. 잠시 후 다시 시도해 주세요.";
 
 const TIMEOUT_CODES = new Set(["ECONNABORTED", "ETIMEDOUT"]);
 
 /**
  * @param fallback 서버 응답에 쓸 만한 메시지가 없을 때 보여줄 문구.
- *                 "메뉴를 저장하지 못했어요."처럼 화면 맥락을 담고 싶을 때 넘긴다.
+ *                 "메뉴를 저장하지 못했습니다."처럼 화면 맥락을 담고 싶을 때 넘긴다.
  */
 export function getHttpErrorMessage(
   error: unknown,

@@ -66,7 +66,7 @@ export default function OperationInfo({
             />
             <FieldDescription>
               영문·숫자 최대 4자. 주문번호 앞에 붙어 고객과 주방이 주문을
-              구분해요.
+              구분합니다.
             </FieldDescription>
           </Field>
           <ErrorMessage errorMessage={errors.orderNumberPrefix?.message} />

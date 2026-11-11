@@ -58,7 +58,7 @@ export default function StoreInfoForm() {
     partialUpdate.mutate(updateStorePayload, {
       onSuccess: (updatedStore) => {
         reset(toStoreInfoFormValues(updatedStore));
-        toast.success("매장 정보를 저장했어요.");
+        toast.success("매장 정보를 저장했습니다.");
       },
       onError: (error) => {
         // 경계 충돌은 다시 시도해도 같은 결과라서 재시도 배너 대신 슬라이더 아래에 붙인다.
@@ -89,15 +89,15 @@ export default function StoreInfoForm() {
       <StoreInfo control={control} register={register} disabled={isLoading} />
 
       <FormErrorWithRetry
-        title="매장 정보를 저장하지 못했어요."
+        title="매장 정보를 저장하지 못했습니다."
         errorMessage={retryableErrorMessage}
       />
 
       <div className="sticky bottom-4 flex items-center gap-x-3 rounded-2xl border bg-background/95 p-3 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <p aria-live="polite" className="pl-1 text-sm text-muted-foreground">
           {isDirty
-            ? "저장하지 않은 변경 사항이 있어요."
-            : "모든 변경 사항이 저장됐어요."}
+            ? "저장하지 않은 변경 사항이 있습니다."
+            : "모든 변경 사항이 저장되었습니다."}
         </p>
         <Button
           type="button"

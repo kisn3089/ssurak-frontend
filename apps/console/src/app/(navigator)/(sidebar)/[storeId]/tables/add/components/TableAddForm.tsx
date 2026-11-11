@@ -46,7 +46,7 @@ export default function TableAddForm() {
       formSubmit={formSubmit}
     >
       <FormErrorWithRetry
-        title={`테이블을 추가하지 못했어요.`}
+        title={`테이블을 추가하지 못했습니다.`}
         errorMessage={errorMessage}
       />
     </TableForm>

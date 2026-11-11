@@ -10,7 +10,7 @@ export default function useCategoryMutations() {
     useCategoryMutation(storeId, {
       onReorderError: (error) =>
         notifyFailure(
-          "카테고리 순서를 저장하지 못했어요.",
+          "카테고리 순서를 저장하지 못했습니다.",
           getHttpErrorMessage(error)
         ),
     });
@@ -23,7 +23,7 @@ export default function useCategoryMutations() {
       {
         onError: (error) =>
           notifyFailure(
-            "카테고리를 추가하지 못했어요.",
+            "카테고리를 추가하지 못했습니다.",
             getHttpErrorMessage(error),
             () => createRow(name)
           ),
@@ -36,7 +36,7 @@ export default function useCategoryMutations() {
       {
         onError: (error) =>
           notifyFailure(
-            "카테고리 이름을 변경하지 못했어요.",
+            "카테고리 이름을 변경하지 못했습니다.",
             getHttpErrorMessage(error),
             () => renameRow(categoryId, name)
           ),
@@ -54,7 +54,7 @@ export default function useCategoryMutations() {
         onSuccess,
         onError: (error) =>
           notifyFailure(
-            `'${name}' 카테고리를 삭제하지 못했어요.`,
+            `'${name}' 카테고리를 삭제하지 못했습니다.`,
             getHttpErrorMessage(error),
             () => deleteRow(categoryId, name, onSuccess)
           ),

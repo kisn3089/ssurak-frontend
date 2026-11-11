@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import ErrorFallback from "@/app/(navigator)/components/ErrorFallback";
 
 const AUTH_UNAVAILABLE_MESSAGE =
-  "로그인 상태를 갱신하지 못했어요. 네트워크를 확인한 뒤 다시 시도해 주세요.";
+  "로그인 상태를 갱신하지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주세요.";
 
 type AuthGuardProps = {
   accessToken: string | undefined;

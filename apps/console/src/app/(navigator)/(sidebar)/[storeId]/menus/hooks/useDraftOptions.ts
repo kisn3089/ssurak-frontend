@@ -124,7 +124,7 @@ export default function useDraftOptions(storeId: string) {
 
 function describeDraftIssue(
   name: string,
-  message = "옵션 정보가 올바르지 않아요."
+  message = "옵션 정보가 올바르지 않습니다."
 ) {
   return name === "" ? message : `${name}: ${message}`;
 }
