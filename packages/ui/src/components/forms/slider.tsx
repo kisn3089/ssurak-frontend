@@ -61,7 +61,8 @@ function Slider({
             key={index}
             {...props}
             className={cn(
-              "block size-5 shrink-0 cursor-grab rounded-full border border-primary bg-background shadow-sm ring-ring/50 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden active:cursor-grabbing disabled:pointer-events-none disabled:opacity-50",
+              // 보이는 크기는 20px로 두고, ::after로 터치 영역을 44px까지 넓힌다(태블릿 터치 기준).
+              "relative block size-5 shrink-0 cursor-grab rounded-full border border-primary bg-background shadow-sm ring-ring/50 transition-[color,box-shadow] after:absolute after:-inset-3 after:content-[''] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden active:cursor-grabbing disabled:pointer-events-none disabled:opacity-50",
               props?.className
             )}
           />

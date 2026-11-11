@@ -36,7 +36,7 @@ export default function ClosureModeToggle({
           disabled={disabled}
           onClick={() => value !== mode && onChange(mode)}
           className={cn(
-            "h-8 rounded-full px-4 text-sm font-semibold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50",
+            "h-10 rounded-full px-4 text-sm font-semibold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50",
             // 다크 모드는 shadcn Tabs의 활성 탭처럼 테두리를 둬 트랙과 구분한다.
             value === mode
               ? "bg-background text-foreground shadow-sm dark:border dark:border-input dark:bg-input/30"
