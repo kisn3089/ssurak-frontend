@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import SectionLayout from "../components/SectionLayout";
-import StoreInfo from "./components/StoreInfo";
-import OperationInfo from "./components/OperationInfo";
+import StoreInfoForm from "./components/StoreInfoForm";
 
 export const metadata: Metadata = {
   title: "매장 정보 - ssurak",
@@ -9,15 +8,13 @@ export const metadata: Metadata = {
 };
 
 const description =
-  "매장 기본 정보를 확인하고 수정할 수 있습니다. 매장 기본 정보는 매장 이름, 전화번호, 영업 마감 시간 등 매장 운영에 필요한 정보를 포함합니다.";
+  "매장 기본 정보와 주문 운영 설정을 확인하고 수정할 수 있습니다. 영업일 경계, 주문번호 접두사, 주문 접수 안내 문구, 매장 이름과 전화번호를 포함합니다.";
 
+/** 매장 데이터(`/stores/v1/{storeId}`)는 상위 `[storeId]/layout.tsx`에서 이미 prefetch한다. */
 export default function StoreInfoPage() {
   return (
     <SectionLayout title="매장 정보" description={description}>
-      <div className="flex flex-col gap-y-6">
-        <OperationInfo />
-        <StoreInfo />
-      </div>
+      <StoreInfoForm />
     </SectionLayout>
   );
 }

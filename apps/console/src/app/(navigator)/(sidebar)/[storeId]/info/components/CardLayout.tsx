@@ -1,20 +1,27 @@
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
 } from "@ssurak/ui/components/layouts/card";
 
 type CardLayoutProps = {
   title: string;
+  description?: string;
   children: React.ReactNode;
 };
 
-export default function CardLayout({ title, children }: CardLayoutProps) {
+export default function CardLayout({
+  title,
+  description,
+  children,
+}: CardLayoutProps) {
   return (
     <Card>
-      <CardHeader className="p-4">
+      <CardHeader className="p-4 flex items-baseline gap-x-2">
         <CardTitle className="text-lg">{title}</CardTitle>
+        {description && <CardDescription>{description}</CardDescription>}
       </CardHeader>
       <CardContent>{children}</CardContent>
     </Card>
