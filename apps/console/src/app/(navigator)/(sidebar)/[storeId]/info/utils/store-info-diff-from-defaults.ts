@@ -23,9 +23,6 @@ export function storeInfoDiffFromDefaults(
   if (form.businessDayCutoff !== defaults.businessDayCutoff) {
     changed.businessDayCutoff = form.businessDayCutoff;
   }
-  if (form.orderNumberPrefix !== defaults.orderNumberPrefix) {
-    changed.orderNumberPrefix = form.orderNumberPrefix;
-  }
 
   return changed;
 }

@@ -7,7 +7,6 @@ const defaults: StoreInfoFormValues = {
   phone: "02-334-1188",
   acceptedMessage: "주문 확인 후 조리를 시작합니다.",
   businessDayCutoff: 300,
-  orderNumberPrefix: "A",
 };
 
 describe("storeInfoDiffFromDefaults", () => {
@@ -56,9 +55,9 @@ describe("storeInfoDiffFromDefaults", () => {
   it("여러 필드를 바꾸면 바뀐 필드만 모은다", () => {
     expect(
       storeInfoDiffFromDefaults(
-        { ...defaults, name: "연남 소금집 2호점", orderNumberPrefix: "B" },
+        { ...defaults, name: "연남 소금집 2호점", businessDayCutoff: 240 },
         defaults
       )
-    ).toEqual({ name: "연남 소금집 2호점", orderNumberPrefix: "B" });
+    ).toEqual({ name: "연남 소금집 2호점", businessDayCutoff: 240 });
   });
 });

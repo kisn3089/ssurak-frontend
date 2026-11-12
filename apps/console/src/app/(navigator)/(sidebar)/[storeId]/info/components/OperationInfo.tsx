@@ -1,7 +1,6 @@
 "use client";
 
-import { Field, FieldDescription } from "@ssurak/ui/components/forms/field";
-import { Input } from "@ssurak/ui/components/forms/input";
+import { Field } from "@ssurak/ui/components/forms/field";
 import { Textarea } from "@ssurak/ui/components/forms/textarea";
 import {
   Control,
@@ -31,14 +30,8 @@ export default function OperationInfo({
 }: OperationInfoProps) {
   "use no memo";
 
-  const { errors } = useFormState({
-    control,
-    name: ["orderNumberPrefix", "acceptedMessage"],
-  });
-  const [orderNumberPrefix, acceptedMessage] = useWatch({
-    control,
-    name: ["orderNumberPrefix", "acceptedMessage"],
-  });
+  const { errors } = useFormState({ control, name: "acceptedMessage" });
+  const acceptedMessage = useWatch({ control, name: "acceptedMessage" });
 
   return (
     <CardLayout title="주문 운영" description="자주 바뀌는 설정">
@@ -46,37 +39,6 @@ export default function OperationInfo({
       <div className="flex flex-col divide-y">
         <section className="flex flex-col gap-2 py-6 first:pt-0 last:pb-0">
           <BusinessDayCutoffField control={control} disabled={disabled} />
-        </section>
-
-        <section className="flex flex-col gap-2 py-6 first:pt-0 last:pb-0">
-          <Field>
-            <FormLabel id="orderNumberPrefix" label="주문번호 접두사" required>
-              <span className="text-sm text-muted-foreground tabular-nums">
-                {`${orderNumberPrefix || "?"}-0001`}
-              </span>
-            </FormLabel>
-            {/* Field는 직계 자식을 w-full로 늘린다. 감싸야 입력창이 접두사 길이(4자)에 맞는다. */}
-            <div>
-              <Input
-                id="orderNumberPrefix"
-                className="h-11 w-28 uppercase"
-                maxLength={4}
-                autoComplete="off"
-                aria-invalid={!!errors.orderNumberPrefix}
-                disabled={disabled}
-                {...register("orderNumberPrefix", {
-                  setValueAs: (value: string) => value.toUpperCase(),
-                })}
-              />
-            </div>
-            <FieldDescription>
-              영문·숫자 최대 4자. 주문번호 앞에 붙어 고객과 주방이 주문을
-              구분합니다.
-            </FieldDescription>
-          </Field>
-          {errors.orderNumberPrefix && (
-            <ErrorMessage errorMessage={errors.orderNumberPrefix.message} />
-          )}
         </section>
 
         <section className="flex flex-col gap-2 py-6 first:pt-0 last:pb-0">
