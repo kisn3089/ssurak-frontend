@@ -1,7 +1,9 @@
+import { CategoryWithMenusResponse } from "@ssurak/api/types/category/category.interface";
 import { useEffect, useRef } from "react";
 
 export default function useObservingCategory(
-  setCategory: (category: string) => void
+  setCategory: (category: string) => void,
+  categories: CategoryWithMenusResponse[]
 ) {
   const categoryRefs = useRef<Map<string, HTMLDivElement>>(new Map());
 
@@ -44,7 +46,8 @@ export default function useObservingCategory(
     categoryRefs.current.forEach((element) => observer.observe(element));
 
     return () => observer.disconnect();
-  }, [setCategory]);
+    // 카테고리가 나중에 나타나도 새 요소를 다시 관찰한다.
+  }, [setCategory, categories]);
 
   return categoryRefs;
 }

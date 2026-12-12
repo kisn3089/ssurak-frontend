@@ -1,25 +1,16 @@
 "use client";
 
-import useSuspenseWithSession from "@ssurak/api/hooks/useSuspenseWithSession";
 import { CategoryWithMenusResponse } from "@ssurak/api/types/category/category.interface";
-import { StoreContextResponse } from "@ssurak/api/types/store/store.interface";
 import CategoryLine from "./CategoryLine";
 import MenuList from "./MenuList";
 
 export default function CategoryMenuList({
+  categories,
   categoryRefs,
 }: {
+  categories: CategoryWithMenusResponse[];
   categoryRefs: React.MutableRefObject<Map<string, HTMLDivElement>>;
 }) {
-  const { data: categories } = useSuspenseWithSession<
-    StoreContextResponse,
-    CategoryWithMenusResponse[]
-  >("/stores/v1/sessions/me/store-context", {
-    queryOptions: {
-      select: (storeContext) => storeContext.table.store.categories,
-    },
-  });
-
   return (
     <>
       {categories.map((category, index) => (

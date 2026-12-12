@@ -14,17 +14,21 @@ export default function MenuListPage() {
     CategoryWithMenusResponse[]
   >("/stores/v1/sessions/me/store-context", {
     queryOptions: {
-      select: (storeContext) => storeContext.table.store.categories,
+      select: (storeContext) =>
+        storeContext.table.store.categories.filter(
+          (category) => category.menus.length > 0
+        ),
     },
   });
 
-  ThrowUnavailableMenu(menuCategories.length);
-
   const [selectedCategory, setSelectedCategory] = useState(
-    menuCategories[0].name
+    menuCategories[0]?.name
   );
 
-  const categoryRefs = useObservingCategory(setSelectedCategory);
+  const categoryRefs = useObservingCategory(
+    setSelectedCategory,
+    menuCategories
+  );
 
   const moveScrollAtCategory = (category: string) => {
     const categoryElement = document.querySelector(
@@ -34,6 +38,17 @@ export default function MenuListPage() {
       categoryElement.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
+  if (menuCategories.length === 0) {
+    return (
+      <div className="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center p-4 text-center break-keep">
+        <h1 className="md:text-lg font-bold">등록된 메뉴가 없습니다.</h1>
+        <p className="mt-2 text-muted-foreground">
+          매장 직원에게 문의해주세요.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -53,14 +68,11 @@ export default function MenuListPage() {
         ))}
       </ul>
       <section>
-        <CategoryMenuList categoryRefs={categoryRefs} />
+        <CategoryMenuList
+          categories={menuCategories}
+          categoryRefs={categoryRefs}
+        />
       </section>
     </>
   );
-}
-
-function ThrowUnavailableMenu(size: number) {
-  if (size === 0) {
-    throw new Error("No menu available");
-  }
 }
