@@ -121,7 +121,7 @@ export default function OptionValue({
           <DragReorder
             dragHandleProps={dragHandleProps}
             aria-label={`옵션 값 ${index + 1} 순서 변경`}
-            className="mr-0"
+            className="-mr-1.5"
           />
           <Input
             id={`${name}.name`}

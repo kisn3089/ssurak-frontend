@@ -12,7 +12,8 @@ export default function DragReorder({
     <button
       type="button"
       className={cn(
-        "sm:mr-2 p-1 -ml-1 touch-none text-zinc-300 hover:text-gray-500 cursor-grab active:cursor-grabbing",
+        // 터치 영역 44px. 바로 옆이 입력란이라 ::after로 넓히면 겹치므로 실제 크기를 키운다.
+        "flex size-11 shrink-0 items-center justify-center -ml-3 touch-none text-zinc-300 hover:text-gray-500 cursor-grab active:cursor-grabbing",
         "disabled:cursor-progress disabled:opacity-40 disabled:hover:text-zinc-300",
         className
       )}
