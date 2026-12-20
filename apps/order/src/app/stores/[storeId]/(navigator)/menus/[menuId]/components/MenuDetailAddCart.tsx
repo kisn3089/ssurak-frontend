@@ -4,7 +4,7 @@ import RequestButton from "@ssurak/ui/components/buttons/RequestButton";
 import { useState } from "react";
 import { Drawer } from "@ssurak/ui/components/layouts/drawer";
 import MenuAddCartDrawer from "./MenuAddCartDrawer";
-import { AxiosError } from "axios";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import { toast } from "@ssurak/ui/components/sonner";
 import { useCartMutations } from "@ssurak/api/core/cart/useCart.mutate";
 import { useMenuDetailContext } from "@ssurak/ui/components/menu/menu-detail/MenuDetailContext";
@@ -29,13 +29,10 @@ export default function MenuDetailAddCart() {
       await addCartMutate.mutateAsync(fetchableMenu);
       setIsOpenDrawer(true);
     } catch (error: unknown) {
-      let message = "장바구니에 담는 중 오류가 발생했습니다.";
-      if (error instanceof AxiosError) {
-        if (error.response?.status === 401) {
-          message = "세션이 만료되었습니다. 다시 QR코드를 스캔해주세요.";
-        }
-      }
-      toast.error(message);
+      // 세션 만료(401)·품절 옵션·필수 옵션 누락 등은 서버가 이유를 문장으로 알려준다.
+      toast.error(
+        getHttpErrorMessage(error, "장바구니에 담는 중 오류가 발생했습니다.")
+      );
     }
   };
 

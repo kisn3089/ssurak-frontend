@@ -5,7 +5,7 @@ export default function QrEntryLoadingView() {
     <div className="min-h-dvh flex flex-col items-center justify-center gap-3">
       <Spinner className="w-6 h-8" />
       <p className="text-sm text-muted-foreground">
-        테이블 정보를 확인하고 있어요...
+        테이블 정보를 확인하고 있습니다...
       </p>
     </div>
   );

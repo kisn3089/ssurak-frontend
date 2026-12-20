@@ -9,7 +9,7 @@ import useMenuMutation from "@ssurak/api/core/store/menu/useMenuMutation";
 import { CreateMenuPayload } from "@ssurak/api/schemas/model/menu.schema";
 import MenuForm from "../../components/MenuForm";
 import FormErrorWithRetry from "../../../components/FormErrorWithRetry";
-import { httpMenuErrors } from "@ssurak/api/core/store/menu/httpMenuErrors";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import useDragSort, {
   reorder,
   resolveDropEdge,
@@ -99,7 +99,7 @@ export default function MenuAddForm() {
   };
 
   const errorMessage = createMenu.error
-    ? httpMenuErrors.post(createMenu.error)
+    ? getHttpErrorMessage(createMenu.error)
     : undefined;
 
   return (
@@ -111,7 +111,7 @@ export default function MenuAddForm() {
       options={mergePreviewOptions([], orderedDraftIds, drafts)}
       renderError={
         <FormErrorWithRetry
-          title={`메뉴를 추가하지 못했어요.`}
+          title={`메뉴를 추가하지 못했습니다.`}
           errorMessage={errorMessage}
         />
       }

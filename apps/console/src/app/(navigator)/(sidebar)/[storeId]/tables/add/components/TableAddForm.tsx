@@ -1,6 +1,6 @@
 "use client";
 
-import { httpTableErrors } from "@ssurak/api/core/store/table/httpTableErrors";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import useTableMutation from "@ssurak/api/core/store/table/useTableMutation";
 import { CreateTablePayload } from "@ssurak/api/schemas/model/table.schema";
 import { useParams } from "next/navigation";
@@ -34,7 +34,7 @@ export default function TableAddForm() {
   };
 
   const errorMessage = createTable.error
-    ? httpTableErrors.post(createTable.error)
+    ? getHttpErrorMessage(createTable.error)
     : undefined;
 
   return (
@@ -46,7 +46,7 @@ export default function TableAddForm() {
       formSubmit={formSubmit}
     >
       <FormErrorWithRetry
-        title={`테이블을 추가하지 못했어요.`}
+        title={`테이블을 추가하지 못했습니다.`}
         errorMessage={errorMessage}
       />
     </TableForm>

@@ -1,6 +1,7 @@
 "use server";
 
-import { AxiosError } from "axios";
+import { isAxiosError } from "axios";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import { AccessToken, SignInPayload } from "@ssurak/api/core/auth/auth.type";
 import { httpAuth } from "@ssurak/api/core/auth/httpAuth";
 import parseCookieFromResponse, {
@@ -57,20 +58,16 @@ export default async function signInAction({
       data: createdAccessToken.data,
     };
   } catch (error) {
-    const errorResponse: ActionResponse = {
+    // 비밀번호 불일치(401 SIGNIN_FAILED) 등 실패 사유는 서버 메시지가 설명한다.
+    return {
       success: false,
-      error: { message: "로그인 시 서버 오류가 발생했습니다." },
+      error: {
+        message: getHttpErrorMessage(
+          error,
+          "로그인 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."
+        ),
+        statusCode: isAxiosError(error) ? error.response?.status : undefined,
+      },
     };
-
-    if (error instanceof AxiosError) {
-      if (error.response?.data?.statusCode === 401) {
-        errorResponse["error"].message =
-          error.response?.data?.message ||
-          "이메일 또는 비밀번호가 올바르지 않습니다.";
-        return errorResponse;
-      }
-      return errorResponse;
-    }
-    return errorResponse;
   }
 }

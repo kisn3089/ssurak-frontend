@@ -1,6 +1,6 @@
 "use client";
 
-import { HttpAxiosError } from "@ssurak/api/core/axios/http";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import { toast } from "@ssurak/ui/components/sonner";
 import {
   DeleteTableParams,
@@ -28,24 +28,16 @@ const promiseToastTile = {
     `${name} ${prefix} ${activatePrefix(isActive)}활성화에 실패했습니다.`,
 };
 
-/** 실패 토스트 설명 문구: 엔티티별 백엔드 오류 매핑(httpTableErrors, httpMenuErrors 등)을 주입받는다. */
-export type ActionHttpErrors = {
-  patch: (error: HttpAxiosError) => string;
-  delete: (error: HttpAxiosError) => string;
-};
-
 type TableActionsProviderProps = {
   children: React.ReactNode;
   mutation: Mutation;
   toastPrefix: string;
-  httpErrors: ActionHttpErrors;
 };
 
 export default function TableActionsProvider({
   children,
   mutation,
   toastPrefix,
-  httpErrors,
 }: TableActionsProviderProps) {
   const { updateActivate, deleteAction } = mutation;
 
@@ -60,9 +52,10 @@ export default function TableActionsProvider({
       id: tableActionToastId.activate(toastPrefix, publicId),
       loading: promiseToastTile.loading(name, toastPrefix, isActive),
       success: promiseToastTile.success(name, toastPrefix, isActive),
-      error: (error: HttpAxiosError) => ({
+      // 실패 사유는 서버 메시지가 설명한다(예: "주문 내역이 남아 있는 테이블은 삭제할 수 없습니다.").
+      error: (error: unknown) => ({
         message: promiseToastTile.error(name, toastPrefix, isActive),
-        description: httpErrors.patch(error),
+        description: getHttpErrorMessage(error),
         duration: Infinity,
         closeButton: true,
         action: {
@@ -85,9 +78,9 @@ export default function TableActionsProvider({
       id: tableActionToastId.delete(toastPrefix, publicId),
       loading: `${name} ${toastPrefix} 삭제 중...`,
       success: `${name} ${toastPrefix} 삭제되었습니다.`,
-      error: (error: HttpAxiosError) => ({
+      error: (error: unknown) => ({
         message: `${name} ${toastPrefix} 삭제에 실패했습니다.`,
-        description: httpErrors.delete(error),
+        description: getHttpErrorMessage(error),
         duration: Infinity,
         closeButton: true,
         action: {

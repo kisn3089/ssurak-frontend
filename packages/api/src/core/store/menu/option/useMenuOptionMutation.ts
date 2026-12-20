@@ -14,7 +14,13 @@ import {
   UpdateMenuOptionParams,
   UpdateOptionChoiceParams,
 } from "./httpMenuOption";
-import { isOptionOrderMismatch } from "./httpMenuOptionErrors";
+import { hasHttpErrorCode } from "../../../axios/httpError";
+
+/** 재정렬 집합이 서버의 현재 목록과 어긋났다는 코드. 다시 정렬하면 회복된다. */
+const ORDER_MISMATCH_CODES = [
+  "MENU_OPTION_ORDER_MISMATCH",
+  "OPTION_CHOICE_ORDER_MISMATCH",
+] as const;
 
 type MenuOptionMutationOptions = {
   onReorderError?: (error: HttpAxiosError) => void;
@@ -104,7 +110,8 @@ export default function useMenuOptionMutation(
       }),
     onError: (error, _variables, context) => {
       rollbackOptions(context);
-      if (isOptionOrderMismatch(error)) onReorderError?.(error);
+      if (hasHttpErrorCode(error, ORDER_MISMATCH_CODES))
+        onReorderError?.(error);
     },
     // 집합 불일치(409)로 거절될 수 있으므로 실패해도 진짜 순서를 다시 가져온다.
     onSettled: (_options, _error, { menuId }) => invalidateOptions(menuId),
@@ -161,7 +168,8 @@ export default function useMenuOptionMutation(
       ),
     onError: (error, _variables, context) => {
       rollbackOptions(context);
-      if (isOptionOrderMismatch(error)) onReorderError?.(error);
+      if (hasHttpErrorCode(error, ORDER_MISMATCH_CODES))
+        onReorderError?.(error);
     },
     onSettled: (_choices, _error, { menuId }) => invalidateOptions(menuId),
   });

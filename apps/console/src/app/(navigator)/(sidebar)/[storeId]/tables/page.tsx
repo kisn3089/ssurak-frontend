@@ -1,4 +1,3 @@
-import { sideTableItem } from "@/shared/config/sidebarGroup";
 import PageTitle from "../components/PageTitle";
 import HeaderLinkButton from "../components/HeaderLinkButton";
 import { Plus } from "lucide-react";
@@ -13,6 +12,7 @@ import TableListSkeleton from "../components/table-view/table/TableListSkeleton"
 import TableListHeader from "../components/table-view/table/TableListHeader";
 import QueryErrorFallback from "@/app/common/QueryErrorFallback";
 import FailedGetTableView from "@/app/common/FailedGetTableView";
+import { sideTableItem } from "@/shared/config/sidebar-groups/menu-group";
 
 export const metadata: Metadata = {
   title: "테이블 설정 - ssurak",

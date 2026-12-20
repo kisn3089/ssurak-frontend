@@ -1,4 +1,3 @@
-import { sideMenuItem } from "@/shared/config/sidebarGroup";
 import PageTitle from "../components/PageTitle";
 import HeaderLinkButton from "../components/HeaderLinkButton";
 import { Plus } from "lucide-react";
@@ -14,6 +13,7 @@ import FilterListSkeleton from "../components/table-view/filter/FilterListSkelet
 import DeletedMenus from "./components/deleted-menus/DeletedMenus";
 import QueryErrorFallback from "@/app/common/QueryErrorFallback";
 import FailedGetTableView from "@/app/common/FailedGetTableView";
+import { sideMenuItem } from "@/shared/config/sidebar-groups/menu-group";
 
 export const metadata: Metadata = {
   title: "메뉴 설정 - ssurak",

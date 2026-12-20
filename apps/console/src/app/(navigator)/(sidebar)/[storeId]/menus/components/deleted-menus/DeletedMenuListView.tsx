@@ -6,7 +6,7 @@ import { ToggleTableActivateParams } from "../../../components/table-view/table/
 import { toast } from "@ssurak/ui/components/sonner";
 import { tableActionToastId } from "../../../components/table-view/table/TableActionsProvider";
 import { HttpAxiosError } from "@ssurak/api/core/axios/http";
-import { httpMenuErrors } from "@ssurak/api/core/store/menu/httpMenuErrors";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import useMinuteTick from "@ssurak/ui/hooks/useMinuteTick";
 import TableInfoRow from "../../../components/table-view/table/TableInfoRow";
 import UnderlineLink from "../../../components/table-view/table/UnderlineLink";
@@ -43,7 +43,7 @@ export default function DeletedMenuListView({
       success: RESTORE_TOAST_TITLE.success(name),
       error: (error: HttpAxiosError) => ({
         message: RESTORE_TOAST_TITLE.error(name),
-        description: httpMenuErrors.restore(error),
+        description: getHttpErrorMessage(error),
         duration: Infinity,
         closeButton: true,
         action: {

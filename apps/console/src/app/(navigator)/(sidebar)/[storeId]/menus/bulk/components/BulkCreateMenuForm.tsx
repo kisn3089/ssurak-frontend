@@ -20,7 +20,7 @@ import { cn } from "@ssurak/ui/lib/utils";
 import useSyncServerDraftEffect from "../hooks/useSyncServerDraftEffect";
 import useMenuMutation from "@ssurak/api/core/store/menu/useMenuMutation";
 import { toast } from "@ssurak/ui/components/sonner";
-import { httpMenuErrors } from "@ssurak/api/core/store/menu/httpMenuErrors";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import DraftSummaryWithThumbnails from "../../import/components/draft/DraftSummaryWithThumbnails";
 import useLocalStorage from "@ssurak/ui/hooks/useLocalStorage";
 import { localDraftKey } from "../hooks/useDraftAutosave";
@@ -69,12 +69,12 @@ export default function BulkCreateMenuForm() {
       { bulkCreateMenusPayload: { items: bulkItems, draftId: draft?.draftId } },
       {
         onSuccess: (created) => {
-          toast.success(`메뉴 ${created.length}개를 등록했어요.`);
+          toast.success(`메뉴 ${created.length}개를 등록했습니다.`);
           if (!draft) clearLocalDraft();
           revalidateMenuDrafts(storeId);
           router.push(`/${storeId}/menus`);
         },
-        onError: (error) => toast.error(httpMenuErrors.bulk(error)),
+        onError: (error) => toast.error(getHttpErrorMessage(error)),
       }
     );
 

@@ -40,6 +40,11 @@ export function updateAxiosAuthorizationHeader(token: string) {
   http.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 }
 
+/**
+ * 백엔드 전역 예외 필터가 보내는 오류 응답.
+ * `message`는 사용자에게 그대로 보여줄 한국어 한 문장이다 — 표시할 때는 `getHttpErrorMessage`를 쓴다.
+ * `details`는 오류마다 모양이 달라(Zod 이슈 배열, 리소스 이름 등) 쓰는 쪽에서 좁혀 읽는다.
+ */
 type HttpError = {
   code: string;
   message: string;
@@ -47,7 +52,7 @@ type HttpError = {
   status: number;
   path: string;
   timestamp: string;
-  details?: Record<string, string | string[] | undefined> | null;
+  details?: unknown;
 };
 
 export type HttpAxiosError = AxiosError<HttpError, AxiosRequestConfig>;

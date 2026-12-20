@@ -13,7 +13,7 @@ import { TableFormValues } from "../../types/table-form.type";
 import { UseFormSetError } from "react-hook-form";
 import { tableDiffFromDefaults } from "../../utils/table-diff-from-defaults";
 import FormErrorWithRetry from "../../../components/FormErrorWithRetry";
-import { httpTableErrors } from "@ssurak/api/core/store/table/httpTableErrors";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 
 export default function TableEditForm() {
   const { storeId, tableId } = useParams<{
@@ -60,7 +60,7 @@ export default function TableEditForm() {
   };
 
   const errorMessage = updateTable.error
-    ? httpTableErrors.patch(updateTable.error)
+    ? getHttpErrorMessage(updateTable.error)
     : undefined;
 
   return (
@@ -72,7 +72,7 @@ export default function TableEditForm() {
       formSubmit={formSubmit}
     >
       <FormErrorWithRetry
-        title={`테이블을 수정하지 못했어요.`}
+        title={`테이블을 수정하지 못했습니다.`}
         errorMessage={errorMessage}
       />
     </TableForm>

@@ -9,7 +9,7 @@ export default function OptionSaveFailedNotice() {
     >
       <TriangleAlert size={16} className="mt-0.5 shrink-0" />
       <p className="text-xs leading-relaxed">
-        {`메뉴는 등록됐지만 옵션은 다 저장하지 못했어요.`}
+        {`메뉴는 등록되었지만 옵션은 모두 저장하지 못했습니다.`}
         <br />
         메뉴 수정 화면에서 옵션을 확인해 주세요.
       </p>

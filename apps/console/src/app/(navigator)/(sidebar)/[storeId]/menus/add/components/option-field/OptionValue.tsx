@@ -121,7 +121,7 @@ export default function OptionValue({
           <DragReorder
             dragHandleProps={dragHandleProps}
             aria-label={`옵션 값 ${index + 1} 순서 변경`}
-            className="mr-0"
+            className="-mr-1.5"
           />
           <Input
             id={`${name}.name`}
@@ -155,13 +155,9 @@ export default function OptionValue({
             value={stateField.value ?? OptionChoiceState.AVAILABLE}
             onValueChange={selectState}
           >
-            <TabsList className="h-10">
+            <TabsList>
               {Object.values(OptionChoiceState).map((state) => (
-                <TabsTrigger
-                  key={state}
-                  value={state}
-                  className="text-[13px] h-8"
-                >
+                <TabsTrigger key={state} value={state} className="text-[13px]">
                   {CHOICE_STATE_LABEL[state]}
                 </TabsTrigger>
               ))}
@@ -175,12 +171,12 @@ export default function OptionValue({
             value={(quantityEnabledField.value ?? false).toString()}
             onValueChange={(value) => changeQuantityEnabled(value === "true")}
           >
-            <TabsList className="h-10">
+            <TabsList>
               {quantityEnabledOptions.map((option) => (
                 <TabsTrigger
                   key={option.value.toString()}
                   value={option.value.toString()}
-                  className="text-[13px] h-8"
+                  className="text-[13px]"
                 >
                   {option.label}
                 </TabsTrigger>

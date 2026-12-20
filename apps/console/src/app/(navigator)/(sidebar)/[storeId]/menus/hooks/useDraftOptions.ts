@@ -1,4 +1,4 @@
-import { httpMenuOptionErrors } from "@ssurak/api/core/store/menu/option/httpMenuOptionErrors";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import useMenuOptionMutation from "@ssurak/api/core/store/menu/option/useMenuOptionMutation";
 import {
   CreateMenuOptionPayload,
@@ -6,7 +6,6 @@ import {
 } from "@ssurak/api/schemas/model/menuOption.schema";
 import { isSameOrder } from "@ssurak/api/utils/reorder";
 import { toast } from "@ssurak/ui/components/sonner";
-import { isAxiosError } from "axios";
 import { OptionPreviewDrafts } from "./useOptionPreviewDrafts";
 import {
   hasPreviewContent,
@@ -84,7 +83,7 @@ export default function useDraftOptions(storeId: string) {
         createdIdByDraftId.set(draftId, created.publicId);
       }
     } catch (error) {
-      if (isAxiosError(error)) toast.error(httpMenuOptionErrors.post(error));
+      toast.error(getHttpErrorMessage(error));
       return { optionsFailed: true };
     }
 
@@ -115,7 +114,7 @@ export default function useDraftOptions(storeId: string) {
       });
       return { optionsFailed: false };
     } catch (error) {
-      if (isAxiosError(error)) toast.error(httpMenuOptionErrors.reorder(error));
+      toast.error(getHttpErrorMessage(error));
       return { optionsFailed: true };
     }
   };
@@ -125,7 +124,7 @@ export default function useDraftOptions(storeId: string) {
 
 function describeDraftIssue(
   name: string,
-  message = "옵션 정보가 올바르지 않아요."
+  message = "옵션 정보가 올바르지 않습니다."
 ) {
   return name === "" ? message : `${name}: ${message}`;
 }

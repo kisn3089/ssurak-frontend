@@ -4,7 +4,7 @@ const STEPS: TimelineStep[] = [
   {
     label: "01",
     title: "QR 코드 스캔",
-    description: "테이블마다 QR 코드가 있어요",
+    description: "테이블마다 QR 코드가 있습니다",
   },
   {
     label: "02",

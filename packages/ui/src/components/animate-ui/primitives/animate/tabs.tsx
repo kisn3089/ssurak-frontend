@@ -181,6 +181,8 @@ function TabsTrigger({
       ref={localRef}
       data-slot="tabs-trigger"
       role="tab"
+      // highlight가 붙이는 aria-selected는 role 없는 래퍼에 가므로 탭 자체에 선택 상태를 둔다.
+      aria-selected={activeValue === value}
       data-state={activeValue === value ? "active" : "inactive"}
       {...props}
       onClick={(event: React.MouseEvent<HTMLButtonElement>) => {

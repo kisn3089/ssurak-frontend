@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import FormErrorWithRetry from "../../../components/FormErrorWithRetry";
 import MenuForm from "../../components/MenuForm";
 import useMenuMutation from "@ssurak/api/core/store/menu/useMenuMutation";
-import { httpMenuErrors } from "@ssurak/api/core/store/menu/httpMenuErrors";
+import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import {
   MenuFormValues,
   MenuSubmitContext,
@@ -110,7 +110,7 @@ export default function MenuEditForm() {
   };
 
   const errorMessage = updateMenu.error
-    ? httpMenuErrors.patch(updateMenu.error)
+    ? getHttpErrorMessage(updateMenu.error)
     : undefined;
 
   const {
@@ -150,7 +150,7 @@ export default function MenuEditForm() {
       options={mergePreviewOptions(options ?? [], draftIds, drafts)}
       renderError={
         <FormErrorWithRetry
-          title={`메뉴를 수정하지 못했어요.`}
+          title={`메뉴를 수정하지 못했습니다.`}
           errorMessage={errorMessage}
         />
       }

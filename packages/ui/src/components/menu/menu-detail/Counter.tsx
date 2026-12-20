@@ -29,6 +29,11 @@ export default function Counter({
   const isInteractive = isAvailable && !disabled;
   const minDisabled = quantity <= min;
   const maxDisabled = quantity >= max;
+  // 보이는 크기(32·36px)는 두고 터치 영역만 44px로 넓힌다. ::after는 테두리(1px) 안쪽 기준이다.
+  const touchArea = cn(
+    "relative after:absolute after:content-['']",
+    buttonSize === "icon-sm" ? "after:-inset-[7px]" : "after:-inset-[5px]"
+  );
 
   return (
     <>
@@ -43,6 +48,7 @@ export default function Counter({
             {
               "border-r-0": buttonSize === "icon-sm",
             },
+            touchArea,
             commonClassName
           )}
           onClick={(e) => {
@@ -73,6 +79,7 @@ export default function Counter({
           size={buttonSize}
           className={cn(
             "border-l-0 disabled:opacity-100 shadow-none",
+            touchArea,
             commonClassName
           )}
           onClick={(e) => {

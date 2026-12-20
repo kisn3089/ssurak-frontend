@@ -1,7 +1,6 @@
 "use client";
 
 import TableActionsProvider, {
-  ActionHttpErrors,
   tableActionToastId,
 } from "./TableActionsProvider";
 import TableActions from "./TableActions";
@@ -31,7 +30,6 @@ interface EntityListViewProps<T> {
   hrefPrefix: string;
   toastPrefix: string;
   mutation: Mutation;
-  httpErrors: ActionHttpErrors;
   activeBadge: ReturnType<typeof activeBadge>;
 }
 
@@ -41,17 +39,12 @@ export default function EntityListView<T>({
   hrefPrefix,
   toastPrefix,
   mutation,
-  httpErrors,
   activeBadge,
 }: EntityListViewProps<T>) {
   const { isActioning } = useToasting();
 
   return (
-    <TableActionsProvider
-      mutation={mutation}
-      toastPrefix={toastPrefix}
-      httpErrors={httpErrors}
-    >
+    <TableActionsProvider mutation={mutation} toastPrefix={toastPrefix}>
       {list.map((item) => {
         const { publicId, isActive, name, cells } = toRow(item);
 
