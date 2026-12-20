@@ -1,6 +1,7 @@
 "use client";
 
 import { Slider } from "@ssurak/ui/components/forms/slider";
+import { cn } from "@ssurak/ui/lib/utils";
 import { formatBusinessMinute } from "@utils/formatClockFromMinutes";
 import { MINUTE_STEP } from "./minute-step";
 
@@ -17,6 +18,23 @@ type TimeRangeSliderProps = {
   ticks?: number[];
   disabled?: boolean;
 };
+
+/** Slider thumb 지름(size-5). Radix는 thumb를 트랙 안에 두려고 양 끝에서 반지름만큼 안쪽에 놓는다. */
+const THUMB_SIZE_PX = 20;
+
+/**
+ * 눈금 라벨을 thumb와 같은 위치에 둔다. justify-between으로 늘어놓으면 라벨 길이("다음 날 05:00")에 밀려 어긋난다.
+ * 양 끝 라벨은 트랙 밖으로 나가지 않게 안쪽으로 정렬한다.
+ */
+function tickStyle(minute: number, min: number, max: number) {
+  const percent = ((minute - min) / (max - min)) * 100;
+  const offset = (0.5 - percent / 100) * THUMB_SIZE_PX;
+  const translate = percent <= 0 ? "0" : percent >= 100 ? "-100%" : "-50%";
+  return {
+    left: `calc(${percent}% + ${offset}px)`,
+    transform: `translateX(${translate})`,
+  };
+}
 
 /** 시작·끝 두 thumb로 시간 구간을 고르는 슬라이더. 10분 단위로 움직이고 두 thumb는 겹치지 않는다. */
 export default function TimeRangeSlider({
@@ -53,15 +71,17 @@ export default function TimeRangeSlider({
       {ticks && (
         <div
           aria-hidden="true"
-          className="flex justify-between text-xs text-muted-foreground tabular-nums"
+          className="relative h-4 text-xs text-muted-foreground tabular-nums"
         >
           {ticks.map((minute, index) => (
             <span
               key={minute}
+              style={tickStyle(minute, min, max)}
               // 좁은 화면에서는 눈금이 겹치므로 홀수 번째(사이 눈금)를 숨긴다.
-              className={
-                ticks.length > 3 && index % 2 === 1 ? "hidden sm:inline" : ""
-              }
+              className={cn(
+                "absolute top-0 whitespace-nowrap",
+                ticks.length > 3 && index % 2 === 1 && "hidden sm:inline"
+              )}
             >
               {formatBusinessMinute(minute)}
             </span>

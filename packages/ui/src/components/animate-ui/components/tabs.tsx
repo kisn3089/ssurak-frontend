@@ -58,6 +58,8 @@ function TabsTrigger({ className, ...props }: TabsTriggerProps) {
     <TabsHighlightItemPrimitive value={props.value} className="flex flex-1">
       <TabsTriggerPrimitive
         className={cn(
+          // 탭은 36px이라 TabsList 안쪽 여백(위아래 4px)까지 터치 영역을 넓혀 44px로 맞춘다.
+          "relative after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']",
           "data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring text-muted-foreground inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md w-full px-3 py-1 text-sm font-medium whitespace-nowrap transition-colors duration-500 ease-in-out focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 cursor-pointer data-[state=active]:font-semibold",
           className
         )}

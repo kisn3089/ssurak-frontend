@@ -63,7 +63,8 @@ export default function HourGroupCard({
               type="button"
               variant="ghost"
               size="sm"
-              className="ml-auto text-muted-foreground hover:text-destructive"
+              // 보이는 크기(32px)는 두고 터치 영역만 44px로 넓힌다.
+              className="relative ml-auto text-muted-foreground after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[''] hover:text-destructive"
               onClick={() => dispatch({ type: "removeGroup", groupId: id })}
               disabled={disabled}
               aria-label={`시간 그룹 ${order} 삭제`}
@@ -122,7 +123,8 @@ export default function HourGroupCard({
             </span>
             <Switch
               id={breakSwitchId}
-              className="ml-auto"
+              // 보이는 높이(24px)는 두고 터치 영역만 44px로 넓힌다. ::after는 테두리(2px) 안쪽 20px 기준이라 위아래 12px씩.
+              className="relative ml-auto after:absolute after:-inset-y-3 after:inset-x-0 after:content-['']"
               checked={hasBreak}
               onCheckedChange={(enabled) =>
                 dispatch({ type: "toggleBreak", groupId: id, enabled })

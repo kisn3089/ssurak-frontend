@@ -100,7 +100,8 @@ export default function BusinessHoursForm() {
         {`영업일 경계 ${formatBusinessMinute(cutoff)} 기준으로 ${formatBusinessMinute(cutoff)}부터 ${formatBusinessMinute(cutoff + MINUTES_PER_DAY)} 사이에서 설정합니다. `}
         <Link
           href={`/${storeId}/info`}
-          className="font-medium text-foreground underline underline-offset-4"
+          // 글줄 높이(17px)는 두고 터치 영역만 44px로 넓힌다.
+          className="relative font-medium text-foreground underline underline-offset-4 after:absolute after:-inset-y-3.5 after:inset-x-0 after:content-['']"
         >
           영업일 경계 변경
         </Link>
