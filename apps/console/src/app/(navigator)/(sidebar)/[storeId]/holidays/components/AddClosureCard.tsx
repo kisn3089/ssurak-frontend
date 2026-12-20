@@ -4,7 +4,7 @@ import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
 import useClosureMutation from "@ssurak/api/core/store/businessHour/useClosureMutation";
 import { MINUTES_PER_DAY } from "@ssurak/api/types/businessHour/businessHour.interface";
 import { Button } from "@ssurak/ui/components/buttons/button";
-import { DateCalendar } from "@ssurak/ui/components/forms/date-picker";
+import { DateCalendar } from "@ssurak/ui/components/forms/date-calendar";
 import { Input } from "@ssurak/ui/components/forms/input";
 import { Label } from "@ssurak/ui/components/forms/label";
 import { Card, CardContent } from "@ssurak/ui/components/layouts/card";
