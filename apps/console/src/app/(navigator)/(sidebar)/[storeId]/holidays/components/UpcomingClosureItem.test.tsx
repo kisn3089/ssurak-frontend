@@ -73,3 +73,39 @@ it("저장 직후 재조회가 끝나기 전에 다른 시각을 바꿔도 먼�
     { openMinute: 670, closeMinute: 1270 },
   ]);
 });
+
+it("슬라이더를 움직이고 저장이 나가기 전에 화면을 떠나도 한 번 저장한다", async () => {
+  const patches: UpdateClosurePayload[] = [];
+  const closure: StoreClosure = {
+    publicId: "closure-1",
+    date: "2026-12-25",
+    reason: null,
+    openMinute: 660,
+    closeMinute: 1260,
+  };
+
+  server.use(
+    http.get(CLOSURES_URL, () => HttpResponse.json([closure])),
+    http.patch<PathParams, UpdateClosurePayload>(
+      `${CLOSURES_URL}/closure-1`,
+      async ({ request }) => {
+        const payload = await request.json();
+        patches.push(payload);
+        return HttpResponse.json({ ...closure, ...payload });
+      }
+    )
+  );
+
+  const { unmount } = renderWithProviders(<ClosureFromQuery />);
+
+  const openThumb = await screen.findByRole("slider", { name: /오픈 시각/ });
+  openThumb.focus();
+  fireEvent.keyDown(openThumb, { key: "ArrowRight" });
+  expect(patches).toHaveLength(0);
+  unmount();
+
+  await waitFor(() => expect(patches).toHaveLength(1));
+  // 지운 타이머가 뒤늦게 한 번 더 보내지 않는지 저장 지연(500ms)보다 길게 본다.
+  await delay(600);
+  expect(patches).toEqual([{ openMinute: 670, closeMinute: 1260 }]);
+});

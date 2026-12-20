@@ -13,6 +13,7 @@ import { Store } from "@ssurak/api/types/store/store.interface";
 import { Button } from "@ssurak/ui/components/buttons/button";
 import { Card, CardContent } from "@ssurak/ui/components/layouts/card";
 import { Skeleton } from "@ssurak/ui/components/skeleton";
+import useMinuteTick from "@ssurak/ui/hooks/useMinuteTick";
 import { useParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { businessDateOf, shiftDate } from "../utils/business-date";
@@ -40,8 +41,11 @@ export default function ClosuresView() {
   );
 
   const cutoff = store.businessDayCutoff;
-  // 렌더마다 시각을 읽지 않도록 첫 렌더의 시각으로 고정한다. 영업일은 매장 타임존·경계 기준이다.
-  const [now] = useState(() => new Date());
+  // 화면을 켜 둔 채 영업일이 바뀌어도 "오늘"이 따라가게 한다. 영업일은 매장 타임존·경계 기준이다.
+  // tick은 서버에서 null이고 구독 전에는 오래된 값일 수 있어 첫 렌더 시각보다 이르면 쓰지 않는다.
+  const tick = useMinuteTick();
+  const [mountedAt] = useState(() => Date.now());
+  const now = new Date(Math.max(tick ?? 0, mountedAt));
   const today = businessDateOf(now, store.timezone, cutoff);
 
   // URL이 "오늘"에 따라 달라 서버 prefetch 없이 클라이언트에서 불러온다.

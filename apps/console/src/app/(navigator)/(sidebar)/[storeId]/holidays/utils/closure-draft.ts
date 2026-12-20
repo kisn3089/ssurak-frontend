@@ -29,7 +29,7 @@ export const CLOSURE_REASON_PRESETS = [
 ] as const;
 
 const isPresetReason = (reason: string): boolean =>
-  (CLOSURE_REASON_PRESETS as readonly string[]).includes(reason);
+  CLOSURE_REASON_PRESETS.some((preset) => preset === reason);
 
 export type ClosureDraft = {
   date: string;
