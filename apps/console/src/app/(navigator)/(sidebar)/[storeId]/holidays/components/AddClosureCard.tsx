@@ -19,6 +19,7 @@ import {
   ClosureDraft,
   draftError,
   draftToPayload,
+  draftWithDate,
   emptyDraft,
 } from "../utils/closure-draft";
 import ClosureModeToggle from "./ClosureModeToggle";
@@ -108,7 +109,9 @@ export default function AddClosureCard({
               <div className="w-fit overflow-hidden rounded-xl bg-background shadow-md ring-1 ring-foreground/5 dark:bg-input/30">
                 <DateCalendar
                   value={draft.date}
-                  onChange={(date) => update({ date })}
+                  onChange={(date) =>
+                    onDraftChange(draftWithDate(draft, date, specialHoursFor))
+                  }
                   // 지난 날짜와 이미 등록된 날은 고를 수 없게 막는다(등록된 날은 취소선으로 구분).
                   // 저장 중에는 모든 날짜를 막는다.
                   disabledDays={

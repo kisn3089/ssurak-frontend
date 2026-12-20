@@ -46,10 +46,13 @@ export default function UpcomingClosureItem({
   const mode = closureModeOf(closure);
   const [draftHours, setDraftHours] = useState<[number, number] | null>(null);
   const commitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** 타이머가 아직 보내지 않은 저장. 그 사이 다른 페이지로 나가도 버리지 않고 바로 보낸다. */
+  const pendingCommit = useRef<(() => void) | null>(null);
 
   useEffect(
     () => () => {
       if (commitTimer.current) clearTimeout(commitTimer.current);
+      pendingCommit.current?.();
     },
     []
   );
@@ -83,8 +86,12 @@ export default function UpcomingClosureItem({
 
   const scheduleSave = ([openMinute, closeMinute]: [number, number]) => {
     if (commitTimer.current) clearTimeout(commitTimer.current);
+    pendingCommit.current = () => {
+      pendingCommit.current = null;
+      save({ openMinute, closeMinute });
+    };
     commitTimer.current = setTimeout(
-      () => save({ openMinute, closeMinute }),
+      () => pendingCommit.current?.(),
       COMMIT_DELAY_MS
     );
   };

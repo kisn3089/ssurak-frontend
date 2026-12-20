@@ -89,6 +89,24 @@ export function draftFromClosure(
   };
 }
 
+/**
+ * 날짜를 바꾼다. 특별 영업 시간이 이전 날짜의 기본값 그대로면(사용자가 안 건드렸으면) 새 날짜 요일의 기본값으로 다시 채운다.
+ * 날짜보다 특별 영업을 먼저 고르면 요일을 몰라 새 그룹 기본값이 들어가기 때문이다.
+ */
+export function draftWithDate(
+  draft: ClosureDraft,
+  date: string,
+  specialHoursFor: (date: string) => SpecialHours
+): ClosureDraft {
+  const previous = specialHoursFor(draft.date);
+  const untouched =
+    draft.openMinute === previous.openMinute &&
+    draft.closeMinute === previous.closeMinute;
+  return draft.mode === "special" && untouched
+    ? { ...draft, date, ...specialHoursFor(date) }
+    : { ...draft, date };
+}
+
 export function draftToPayload(draft: ClosureDraft): CreateClosurePayload {
   const reason = draft.reason.trim();
   return {

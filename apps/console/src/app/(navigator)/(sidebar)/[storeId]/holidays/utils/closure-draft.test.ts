@@ -9,6 +9,7 @@ import {
   draftFromClosure,
   draftError,
   draftToPayload,
+  draftWithDate,
   emptyDraft,
 } from "./closure-draft";
 
@@ -136,5 +137,37 @@ describe("draftFromClosure", () => {
       openMinute: 720,
       closeMinute: 1080,
     });
+  });
+});
+
+describe("draftWithDate", () => {
+  // 월요일(2026-11-23)만 17:00~26:00 정기 영업, 나머지는 기본값 11:00~21:00
+  const specialHoursFor = (date: string) =>
+    date === "2026-11-23"
+      ? { openMinute: 1020, closeMinute: 1560 }
+      : { openMinute: 660, closeMinute: 1260 };
+
+  it("특별 영업을 먼저 고른 뒤 날짜를 고르면 그 요일 정기 시간으로 채운다", () => {
+    const before = draft({ date: "", mode: "special" });
+    expect(draftWithDate(before, "2026-11-23", specialHoursFor)).toMatchObject({
+      date: "2026-11-23",
+      openMinute: 1020,
+      closeMinute: 1560,
+    });
+  });
+
+  it("사용자가 시간을 바꿨으면 날짜를 바꿔도 시간을 유지한다", () => {
+    const edited = draft({ date: "", mode: "special", openMinute: 700 });
+    expect(draftWithDate(edited, "2026-11-23", specialHoursFor)).toMatchObject({
+      date: "2026-11-23",
+      openMinute: 700,
+      closeMinute: 1260,
+    });
+  });
+
+  it("종일 휴무면 날짜만 바꾼다", () => {
+    expect(
+      draftWithDate(draft({ date: "" }), "2026-11-23", specialHoursFor)
+    ).toEqual(draft({ date: "2026-11-23" }));
   });
 });
