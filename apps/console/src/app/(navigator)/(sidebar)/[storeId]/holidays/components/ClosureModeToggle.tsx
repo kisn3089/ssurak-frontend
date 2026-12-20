@@ -1,12 +1,19 @@
 "use client";
 
-import { cn } from "@ssurak/ui/lib/utils";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+} from "@ssurak/ui/components/animate-ui/components/tabs";
 import { ClosureMode } from "../utils/closure-draft";
 
 const OPTIONS: { mode: ClosureMode; label: string }[] = [
   { mode: "allDay", label: "종일 휴무" },
   { mode: "special", label: "특별 영업" },
 ];
+
+const isClosureMode = (value: string): value is ClosureMode =>
+  OPTIONS.some((option) => option.mode === value);
 
 type ClosureModeToggleProps = {
   value: ClosureMode;
@@ -16,6 +23,7 @@ type ClosureModeToggleProps = {
   label: string;
 };
 
+/** 메뉴 관리 필터(FilterTabs)와 같은 animate-ui Tabs로 영업 방식을 고른다. */
 export default function ClosureModeToggle({
   value,
   onChange,
@@ -23,29 +31,20 @@ export default function ClosureModeToggle({
   label,
 }: ClosureModeToggleProps) {
   return (
-    <div
-      role="group"
-      aria-label={label}
-      className="inline-flex self-start rounded-full bg-muted p-1"
+    <Tabs
+      value={value}
+      onValueChange={(next) => {
+        if (isClosureMode(next) && next !== value) onChange(next);
+      }}
+      className="self-start"
     >
-      {OPTIONS.map(({ mode, label: optionLabel }) => (
-        <button
-          key={mode}
-          type="button"
-          aria-pressed={value === mode}
-          disabled={disabled}
-          onClick={() => value !== mode && onChange(mode)}
-          className={cn(
-            "h-10 rounded-full px-4 text-sm font-semibold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50",
-            // 다크 모드는 shadcn Tabs의 활성 탭처럼 테두리를 둬 트랙과 구분한다.
-            value === mode
-              ? "bg-background text-foreground shadow-sm dark:border dark:border-input dark:bg-input/30"
-              : "text-muted-foreground hover:text-foreground"
-          )}
-        >
-          {optionLabel}
-        </button>
-      ))}
-    </div>
+      <TabsList aria-label={label}>
+        {OPTIONS.map(({ mode, label: optionLabel }) => (
+          <TabsTrigger key={mode} value={mode} disabled={disabled}>
+            {optionLabel}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   );
 }

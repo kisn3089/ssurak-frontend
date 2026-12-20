@@ -18,22 +18,21 @@ import { Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import TimeRangeSlider from "../../components/time/TimeRangeSlider";
 import { dDayLabel, formatDateLabel } from "../utils/business-date";
-import { closureModeOf, SpecialHours } from "../utils/closure-draft";
-import ClosureModeToggle from "./ClosureModeToggle";
+import { closureModeOf } from "../utils/closure-draft";
 
 type UpcomingClosureItemProps = {
   storeId: string;
   closure: StoreClosure;
   today: string;
   cutoff: number;
-  specialHoursFor: (date: string) => SpecialHours;
 };
 
 /** 슬라이더 저장을 미루는 시간. 키보드로 여러 칸 움직이면 매 입력마다 커밋되므로 묶어서 한 번 저장한다. */
 const COMMIT_DELAY_MS = 500;
 
 /**
- * 예정된 휴무일 한 건. 모드 전환·시간 조정은 그 자리에서 바로 저장한다(PATCH).
+ * 예정된 휴무일 한 건. 하루에 휴무는 하나뿐이라 등록된 영업 방식(종일 휴무/특별 영업)만 보여준다.
+ * 특별 영업의 시간 조정은 그 자리에서 바로 저장한다(PATCH).
  * 슬라이더는 움직이는 동안 화면에만 반영하고, 놓은 뒤(키보드는 입력이 멈춘 뒤) 한 번 저장한다.
  * 저장 중에도 슬라이더를 비활성화하지 않는다 — 비활성화하면 키보드 포커스가 빠져 이어서 조정할 수 없다.
  */
@@ -42,7 +41,6 @@ export default function UpcomingClosureItem({
   closure,
   today,
   cutoff,
-  specialHoursFor,
 }: UpcomingClosureItemProps) {
   const { updateClosure, deleteClosure } = useClosureMutation(storeId);
   const mode = closureModeOf(closure);
@@ -110,6 +108,15 @@ export default function UpcomingClosureItem({
             <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
               {dDayLabel(closure.date, today)}
             </span>
+            <span
+              className={
+                mode === "allDay"
+                  ? "rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive"
+                  : "rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary"
+              }
+            >
+              {mode === "allDay" ? "종일 휴무" : "특별 영업"}
+            </span>
           </div>
           <span className="truncate text-sm text-muted-foreground">
             {closure.reason ?? "사유 없음"}
@@ -138,19 +145,6 @@ export default function UpcomingClosureItem({
           </Button>
         </AlertDialogWrapper>
       </div>
-
-      <ClosureModeToggle
-        label={`${dateLabel} 영업 방식`}
-        value={mode}
-        disabled={isBusy}
-        onChange={(next) =>
-          save(
-            next === "special"
-              ? specialHoursFor(closure.date)
-              : { openMinute: null, closeMinute: null }
-          )
-        }
-      />
 
       {mode === "special" && hours && (
         <div className="grid gap-3">

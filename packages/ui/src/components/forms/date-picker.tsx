@@ -38,13 +38,10 @@ function formatDateLabel(date: Date): string {
   return `${date.getFullYear()}년 ${date.getMonth() + 1}월 ${date.getDate()}일 (${DAY_NAMES[date.getDay()]})`;
 }
 
-type DatePickerProps = {
+type DateCalendarProps = {
   /** "YYYY-MM-DD", 비어 있으면 "" */
   value: string;
   onChange: (value: string) => void;
-  id?: string;
-  placeholder?: string;
-  disabled?: boolean;
   /** 고를 수 없는 날짜 (react-day-picker Matcher) */
   disabledDays?: Matcher | Matcher[];
   /** 날짜별 표시(예: 이미 등록된 날) */
@@ -52,6 +49,52 @@ type DatePickerProps = {
   modifiersClassNames?: Record<string, string>;
   /** 달력 아래에 붙일 안내(표시 범례 등) */
   footer?: React.ReactNode;
+  autoFocus?: boolean;
+  className?: string;
+};
+
+/**
+ * 한국어·주말 색을 입힌 단일 날짜 달력. 팝오버 없이 화면에 바로 펼쳐 둘 때 쓴다.
+ * 값은 API와 같은 "YYYY-MM-DD" 문자열로 주고받는다.
+ */
+function DateCalendar({
+  value,
+  onChange,
+  disabledDays,
+  modifiers,
+  modifiersClassNames,
+  footer,
+  autoFocus,
+  className,
+}: DateCalendarProps) {
+  const selected = value ? fromDateKey(value) : undefined;
+
+  return (
+    <Calendar
+      mode="single"
+      locale={ko}
+      selected={selected}
+      defaultMonth={selected}
+      onSelect={(date) => {
+        if (date) onChange(toDateKey(date));
+      }}
+      disabled={disabledDays}
+      modifiers={{ ...WEEKEND_MODIFIERS, ...modifiers }}
+      modifiersClassNames={{
+        ...WEEKEND_CLASS_NAMES,
+        ...modifiersClassNames,
+      }}
+      footer={footer}
+      autoFocus={autoFocus}
+      className={className}
+    />
+  );
+}
+
+type DatePickerProps = Omit<DateCalendarProps, "autoFocus" | "className"> & {
+  id?: string;
+  placeholder?: string;
+  disabled?: boolean;
   ref?: React.Ref<HTMLButtonElement>;
   className?: string;
   "aria-invalid"?: boolean;
@@ -67,13 +110,10 @@ function DatePicker({
   id,
   placeholder = "날짜를 선택해 주세요",
   disabled,
-  disabledDays,
-  modifiers,
-  modifiersClassNames,
-  footer,
   ref,
   className,
   "aria-invalid": ariaInvalid,
+  ...calendarProps
 }: DatePickerProps) {
   const [open, setOpen] = React.useState(false);
   const selected = value ? fromDateKey(value) : undefined;
@@ -90,7 +130,7 @@ function DatePicker({
           aria-invalid={ariaInvalid}
           data-empty={!selected}
           className={cn(
-            "h-11 w-full justify-start gap-2 px-3 text-left font-normal data-[empty=true]:text-muted-foreground",
+            "h-11 w-full justify-start gap-2 px-3 text-left font-normal data-[empty=true]:text-muted-foreground pressable:scale-none",
             className
           )}
         >
@@ -99,23 +139,13 @@ function DatePicker({
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0" align="start">
-        <Calendar
-          mode="single"
-          locale={ko}
-          selected={selected}
-          defaultMonth={selected}
-          onSelect={(date) => {
-            if (!date) return;
-            onChange(toDateKey(date));
+        <DateCalendar
+          {...calendarProps}
+          value={value}
+          onChange={(next) => {
+            onChange(next);
             setOpen(false);
           }}
-          disabled={disabledDays}
-          modifiers={{ ...WEEKEND_MODIFIERS, ...modifiers }}
-          modifiersClassNames={{
-            ...WEEKEND_CLASS_NAMES,
-            ...modifiersClassNames,
-          }}
-          footer={footer}
           autoFocus
         />
       </PopoverContent>
@@ -123,4 +153,4 @@ function DatePicker({
   );
 }
 
-export { DatePicker };
+export { DateCalendar, DatePicker };

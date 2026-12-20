@@ -105,7 +105,8 @@ function Calendar({
           defaultClassNames.day
         ),
         today: cn(
-          "rounded-md bg-accent text-accent-foreground data-[selected=true]:rounded-none",
+          // 오늘은 hover(accent)와 구분되도록 blue-primary 팔레트를 쓴다.
+          "rounded-md bg-blue-primary text-blue-primary-foreground data-[selected=true]:rounded-none data-[selected=true]:bg-transparent",
           defaultClassNames.today
         ),
         outside: cn(
@@ -177,6 +178,8 @@ function CalendarDayButton({
       data-selected-single={modifiers.selected}
       className={cn(
         "flex size-(--cell-size) flex-col gap-1 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-accent-foreground",
+        // 선택된 날은 hover해도 색을 유지한다. 다크 모드의 ghost hover(dark:hover:*)가 더 구체적이라 같은 무게로 다시 덮는다.
+        "data-[selected-single=true]:hover:bg-primary data-[selected-single=true]:hover:text-primary-foreground dark:data-[selected-single=true]:hover:bg-primary dark:data-[selected-single=true]:hover:text-primary-foreground",
         defaultClassNames.day,
         className
       )}

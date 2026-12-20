@@ -18,7 +18,7 @@ import { useRef, useState } from "react";
 import { businessDateOf, shiftDate } from "../utils/business-date";
 import {
   ClosureDraft,
-  closureModeOf,
+  draftFromClosure,
   defaultSpecialHours,
   emptyDraft,
 } from "../utils/closure-draft";
@@ -53,7 +53,7 @@ export default function ClosuresView() {
   );
 
   const [draft, setDraft] = useState<ClosureDraft>(() => emptyDraft(cutoff));
-  const dateInputRef = useRef<HTMLButtonElement>(null);
+  const dateInputRef = useRef<HTMLDivElement>(null);
 
   const closures = closuresQuery.data ?? [];
   const upcoming = closures
@@ -70,18 +70,9 @@ export default function ClosuresView() {
 
   /** 지난 일정의 사유·영업 방식·시간을 가져오고 날짜만 새로 고르게 한다. */
   const reuse = (closure: StoreClosure) => {
-    const mode = closureModeOf(closure);
-    setDraft({
-      date: "",
-      reason: closure.reason ?? "",
-      mode,
-      ...(mode === "special" &&
-      closure.openMinute !== null &&
-      closure.closeMinute !== null
-        ? { openMinute: closure.openMinute, closeMinute: closure.closeMinute }
-        : emptyDraft(cutoff)),
-    });
-    dateInputRef.current?.focus();
+    setDraft(draftFromClosure(closure, cutoff));
+    // 기본 focus()는 즉시 스크롤해 아래 smooth 스크롤 전에 한 번 튄다.
+    dateInputRef.current?.focus({ preventScroll: true });
     dateInputRef.current?.scrollIntoView({
       block: "center",
       behavior: "smooth",
@@ -146,7 +137,6 @@ export default function ClosuresView() {
                   closure={closure}
                   today={today}
                   cutoff={cutoff}
-                  specialHoursFor={specialHoursFor}
                 />
               ))}
             </ul>

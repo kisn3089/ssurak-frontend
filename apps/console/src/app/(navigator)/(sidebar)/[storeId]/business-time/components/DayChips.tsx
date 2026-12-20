@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@ssurak/ui/components/buttons/button";
 import { cn } from "@ssurak/ui/lib/utils";
 import { ALL_DAYS, DAY_NAMES } from "../utils/hour-groups";
 
@@ -49,22 +50,24 @@ export default function DayChips({
             : "closed";
 
         return (
-          <button
+          <Button
             key={day}
             type="button"
+            variant="ghost"
             aria-pressed={ownership === "mine"}
             aria-label={`${DAY_NAMES[day]}요일, ${OWNERSHIP_TAG[ownership]}`}
             title={OWNERSHIP_HINT[ownership]}
             disabled={disabled}
             onClick={() => onToggle(day)}
             className={cn(
-              "flex w-full min-w-0 flex-col items-center sm:w-12 gap-0.5 rounded-lg border py-1.5 transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50",
+              // Button 기본 크기(h-9·px-4)를 풀고 두 줄(요일·상태) 칩 모양으로 덮어쓴다.
+              "flex h-auto w-full min-w-0 flex-col gap-0.5 rounded-lg border px-0 py-1.5 sm:w-12",
               ownership === "mine" &&
-                "border-primary bg-primary text-primary-foreground",
+                "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground dark:hover:bg-primary/90",
               ownership === "other" &&
-                "border-border bg-muted text-muted-foreground hover:bg-accent",
+                "border-border bg-muted text-muted-foreground hover:bg-accent dark:hover:bg-accent",
               ownership === "closed" &&
-                "border-dashed border-destructive/40 bg-background hover:bg-destructive/5"
+                "border-dashed border-destructive/40 bg-background hover:bg-destructive/5 dark:hover:bg-destructive/5"
             )}
           >
             <span
@@ -86,7 +89,7 @@ export default function DayChips({
             >
               {OWNERSHIP_TAG[ownership]}
             </span>
-          </button>
+          </Button>
         );
       })}
     </div>

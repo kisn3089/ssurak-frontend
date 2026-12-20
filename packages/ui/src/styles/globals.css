@@ -4,7 +4,12 @@
 @source "../**/*.{ts,tsx}";
 
 @custom-variant dark (&:is(.dark *));
-@custom-variant pressable (&:active:not([aria-haspopup]));
+/*
+ * 누를 때 scale 애니메이션. 메뉴 트리거(aria-haspopup)는 열릴 때 트리거 위치를 재서 붙으므로 제외하고,
+ * 다이얼로그 트리거(aria-haspopup="dialog")는 애니메이션을 유지한다.
+ * Radix PopoverTrigger도 aria-haspopup="dialog"라 여기서 걸러지지 않는다. 팝오버 트리거에는 pressable:scale-none을 직접 붙인다.
+ */
+@custom-variant pressable (&:active:not([aria-haspopup]:not([aria-haspopup="dialog"])));
 
 :root {
   --edge-background: var(--accent-subtle);

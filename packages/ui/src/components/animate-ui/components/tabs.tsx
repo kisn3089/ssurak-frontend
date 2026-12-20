@@ -29,6 +29,11 @@ function Tabs({ className, ...props }: TabsProps) {
 
 type TabsListProps = TabsListPrimitiveProps;
 
+/**
+ * 높이는 터치 기준(44px, h-11)에 맞춘다.
+ * 탭(과 하이라이트)은 items-stretch로 배경 높이에서 안쪽 여백(p-1, 위아래 4px)만큼 뺀 높이를 따라간다.
+ * 배경 높이만 바꾸면 선택 요소 높이도 같은 비율로 따라온다(44px → 36px, shadcn의 36px → 30px와 같은 약 82%).
+ */
 function TabsList({ className, ...props }: TabsListProps) {
   return (
     <TabsHighlightPrimitive
@@ -37,7 +42,7 @@ function TabsList({ className, ...props }: TabsListProps) {
     >
       <TabsListPrimitive
         className={cn(
-          "bg-muted text-muted-foreground inline-flex h-9 w-fit items-center justify-center rounded-lg p-[3px] inset-shadow-sm dark:inset-shadow-background dark:inset-shadow-xs",
+          "bg-muted text-muted-foreground inline-flex h-11 w-fit items-stretch justify-center rounded-lg p-1 inset-shadow-sm dark:inset-shadow-background dark:inset-shadow-xs",
           className
         )}
         {...props}
@@ -50,10 +55,10 @@ type TabsTriggerProps = TabsTriggerPrimitiveProps;
 
 function TabsTrigger({ className, ...props }: TabsTriggerProps) {
   return (
-    <TabsHighlightItemPrimitive value={props.value} className="flex-1">
+    <TabsHighlightItemPrimitive value={props.value} className="flex flex-1">
       <TabsTriggerPrimitive
         className={cn(
-          "data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md w-full px-2 py-1 text-sm font-medium whitespace-nowrap transition-colors duration-500 ease-in-out focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 cursor-pointer data-[state=active]:font-semibold",
+          "data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring text-muted-foreground inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md w-full px-3 py-1 text-sm font-medium whitespace-nowrap transition-colors duration-500 ease-in-out focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 cursor-pointer data-[state=active]:font-semibold",
           className
         )}
         type="button"

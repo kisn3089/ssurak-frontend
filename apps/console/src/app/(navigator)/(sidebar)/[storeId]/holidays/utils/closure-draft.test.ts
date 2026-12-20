@@ -1,15 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { StoreBusinessHour } from "@ssurak/api/types/businessHour/businessHour.interface";
+import {
+  StoreBusinessHour,
+  StoreClosure,
+} from "@ssurak/api/types/businessHour/businessHour.interface";
 import {
   ClosureDraft,
   defaultSpecialHours,
+  draftFromClosure,
   draftError,
   draftToPayload,
+  emptyDraft,
 } from "./closure-draft";
 
 const draft = (overrides: Partial<ClosureDraft> = {}): ClosureDraft => ({
   date: "2026-11-20",
   reason: "",
+  reasonFromPreset: false,
   mode: "allDay",
   openMinute: 660,
   closeMinute: 1260,
@@ -94,6 +100,41 @@ describe("defaultSpecialHours", () => {
     expect(defaultSpecialHours("2026-11-19", regular, 300)).toEqual({
       openMinute: 660,
       closeMinute: 1260,
+    });
+  });
+});
+
+describe("draftFromClosure", () => {
+  const closure = (overrides: Partial<StoreClosure> = {}): StoreClosure => ({
+    publicId: "c1",
+    date: "2026-10-01",
+    reason: null,
+    openMinute: null,
+    closeMinute: null,
+    ...overrides,
+  });
+
+  it("종일 휴무를 불러와도 사유를 지우지 않고 날짜만 비운다", () => {
+    expect(draftFromClosure(closure({ reason: "명절 휴무" }), 360)).toEqual({
+      ...emptyDraft(360),
+      reason: "명절 휴무",
+      reasonFromPreset: true,
+    });
+  });
+
+  it("특별 영업은 시간까지 가져오고, 태그에 없는 사유는 직접 입력으로 본다", () => {
+    expect(
+      draftFromClosure(
+        closure({ reason: "단축 영업", openMinute: 720, closeMinute: 1080 }),
+        360
+      )
+    ).toMatchObject({
+      date: "",
+      reason: "단축 영업",
+      reasonFromPreset: false,
+      mode: "special",
+      openMinute: 720,
+      closeMinute: 1080,
     });
   });
 });

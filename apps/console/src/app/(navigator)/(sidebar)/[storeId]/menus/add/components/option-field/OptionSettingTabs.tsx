@@ -32,12 +32,12 @@ export default function OptionSettingTabs({
         {children}
       </Label>
       <Tabs id={formId} value={value} onValueChange={onValueChange}>
-        <TabsList className="h-10">
+        <TabsList>
           {tabs.map((tab, i) => (
             <TabsTrigger
               key={`${tab.value}-${i}`}
               value={tab.value}
-              className="text-[13px] h-8"
+              className="text-[13px]"
             >
               {tab.label}
             </TabsTrigger>
