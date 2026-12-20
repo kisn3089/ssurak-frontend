@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { UpdateStorePayload } from "../../../schemas/model/store.schema";
+import { Store } from "../../../types/store/store.interface";
 import { httpStores } from "./httpStores";
 import { makeQueryKey } from "../../../utils/makeQueryKey";
 
@@ -18,7 +19,15 @@ export default function useStoreMutation(storeId: string) {
     mutationKey: ["owner", "store", "update"],
     mutationFn: (payload: UpdateStorePayload) =>
       httpStores.partialUpdate({ storeId, updateStorePayload: payload }),
-    onSuccess: invalidateQueries,
+    onSuccess: (updated) => {
+      // 사이드바의 매장 선택 목록은 목록 쿼리에서 이름을 읽는다.
+      queryClient.setQueryData<Store[]>(makeQueryKey("/stores/v1"), (stores) =>
+        stores?.map((store) =>
+          store.publicId === updated.publicId ? updated : store
+        )
+      );
+      invalidateQueries();
+    },
   });
 
   return { partialUpdate };

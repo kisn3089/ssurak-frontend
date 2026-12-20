@@ -117,7 +117,8 @@ export default function ClosuresView() {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="ml-auto rounded-full"
+                // 보이는 높이(32px)는 두고 터치 영역만 44px로 넓힌다. ::after는 테두리(1px) 안쪽 기준이다.
+                className="relative ml-auto rounded-full after:absolute after:-inset-y-[7px] after:inset-x-0 after:content-['']"
                 onClick={() => void closuresQuery.refetch()}
               >
                 다시 시도

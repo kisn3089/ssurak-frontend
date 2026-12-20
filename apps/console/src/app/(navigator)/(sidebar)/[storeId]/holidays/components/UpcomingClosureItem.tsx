@@ -143,7 +143,8 @@ export default function UpcomingClosureItem({
             type="button"
             variant="ghost"
             size="sm"
-            className="ml-auto text-muted-foreground hover:text-destructive"
+            // 보이는 높이(32px)는 두고 터치 영역만 44px로 넓힌다.
+            className="relative ml-auto text-muted-foreground after:absolute after:-inset-y-1.5 after:inset-x-0 after:content-[''] hover:text-destructive"
             disabled={isBusy}
             aria-label={`${dateLabel} 임시 휴무 삭제`}
           >
