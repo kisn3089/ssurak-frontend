@@ -1,7 +1,10 @@
 "use client";
 
 import useAgentApplyMutation from "@ssurak/api/core/agent/useAgentApplyMutation";
-import { getHttpErrorMessage } from "@ssurak/api/core/axios/httpError";
+import {
+  getHttpErrorMessage,
+  hasHttpErrorCode,
+} from "@ssurak/api/core/axios/httpError";
 import { AgentProposal } from "@ssurak/api/types/agent/agent.interface";
 import { Button } from "@ssurak/ui/components/buttons/button";
 import { Card, CardContent } from "@ssurak/ui/components/layouts/card";
@@ -36,7 +39,13 @@ export default function ProposalCard({
     now === null
       ? null
       : Math.ceil((new Date(expiresAt).getTime() - now) / 60_000);
-  const isExpired = minutesLeft !== null && minutesLeft <= 0;
+  // 서버가 만료·없음으로 거절하면 기기 시계와 상관없이 다시 적용할 수 없다.
+  const isExpired =
+    (minutesLeft !== null && minutesLeft <= 0) ||
+    hasHttpErrorCode(apply.error, [
+      "AGENT_PROPOSAL_EXPIRED",
+      "AGENT_PROPOSAL_NOT_FOUND",
+    ]);
 
   if (isClosed) return null;
 
@@ -83,8 +92,8 @@ export default function ProposalCard({
 
         {proposal.skipped.length > 0 && (
           <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
-            {proposal.skipped.map((reason) => (
-              <li key={reason}>담지 않음: {reason}</li>
+            {proposal.skipped.map((reason, index) => (
+              <li key={`${index}-${reason}`}>담지 않음: {reason}</li>
             ))}
           </ul>
         )}

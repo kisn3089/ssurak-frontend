@@ -1,7 +1,7 @@
 "use client";
 
 import { Spinner } from "@ssurak/ui/components/spinner";
-import { CircleAlert, CircleCheck } from "lucide-react";
+import { ChevronRight, CircleAlert, CircleCheck } from "lucide-react";
 import { Turn } from "../utils/turn";
 import ProposalCard from "./ProposalCard";
 
@@ -22,9 +22,10 @@ export default function TurnView({ storeId, turn }: TurnViewProps) {
 
       <div className="flex max-w-[92%] flex-col gap-3 self-start">
         {steps.length > 0 && (
-          <details open={!done} className="text-sm text-muted-foreground">
+          <details open={!done} className="group text-sm text-muted-foreground">
             {/* 실행 중에는 펼쳐 두고, 끝나면 접힌 채로 다시 열어 볼 수 있다. */}
-            <summary className="flex min-h-11 cursor-pointer items-center select-none">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden gap-1 select-none">
+              <ChevronRight className="size-4 transition-transform group-open:rotate-90" />
               실행 과정 {steps.length}단계
             </summary>
             <ol className="flex flex-col gap-1.5 pl-1">

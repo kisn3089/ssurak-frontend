@@ -44,12 +44,17 @@ export default function AssistantView() {
           ))}
         </div>
       ) : (
-        <ol className="flex flex-col gap-8" aria-live="polite">
+        <ol className="flex flex-col gap-8">
           {turns.map((turn) => (
             <TurnView key={turn.id} storeId={storeId} turn={turn} />
           ))}
         </ol>
       )}
+
+      {/* 답변 조각마다 읽히지 않도록, 실행이 끝났을 때만 바뀌는 문구로 알린다. */}
+      <p role="status" className="sr-only">
+        {turns.length > 0 && !isStreaming ? "도우미가 답변을 마쳤습니다." : ""}
+      </p>
 
       <form
         className="sticky bottom-3 flex flex-col gap-2 rounded-xl border bg-background p-3 shadow-sm"

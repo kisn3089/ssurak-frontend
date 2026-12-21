@@ -67,17 +67,27 @@ async function streamMessage({
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    // 이벤트는 빈 줄로 끝난다. 마지막 조각은 아직 덜 온 것일 수 있어 남겨 둔다.
-    const blocks = buffer.split("\n\n");
-    buffer = blocks.pop() ?? "";
+  const flush = (blocks: string[]) =>
     blocks.forEach((block) => {
       const event = parseBlock(block);
       if (event) onEvent(event);
     });
+  for (;;) {
+    const { done, value } = await reader.read();
+    // SSE는 CRLF·CR 줄바꿈도 허용한다. 청크 끝의 \r은 다음 청크의 \n과 짝일 수 있어 남겨 둔다.
+    buffer = (
+      buffer +
+      (done ? decoder.decode() : decoder.decode(value, { stream: true }))
+    ).replace(done ? /\r\n?/g : /\r\n|\r(?!$)/g, "\n");
+    // 이벤트는 빈 줄로 끝난다. 마지막 조각은 아직 덜 온 것일 수 있어 남겨 둔다.
+    const blocks = buffer.split("\n\n");
+    buffer = blocks.pop() ?? "";
+    flush(blocks);
+    if (done) {
+      // 빈 줄 없이 연결이 닫혀도 마지막 이벤트를 버리지 않는다.
+      flush([buffer]);
+      return;
+    }
   }
 }
 
