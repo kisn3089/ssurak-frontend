@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AgentRequestError, httpAgent } from "@ssurak/api/core/agent/httpAgent";
+import { setupAuthInterceptor } from "@ssurak/api/core/axios/http";
+import { RefreshAccessTokenResult } from "@ssurak/api/core/auth/auth.type";
 import { AgentStreamEvent } from "@ssurak/api/types/agent/agent.interface";
 
 /** 바이트 조각을 그대로 흘려보내는 SSE 응답. 조각 경계가 이벤트·한글 중간에 걸리게 만든다. */
@@ -74,6 +76,53 @@ describe("httpAgent.streamMessage", () => {
       status: 429,
       code: "AGENT_RATE_LIMITED",
       message: "잠시 후 다시 시도해 주세요.",
+    });
+  });
+
+  describe("로그인 만료(419)", () => {
+    const expired = () =>
+      new Response(JSON.stringify({ message: "만료" }), { status: 419 });
+    const authorizationOf = ([, init]: Parameters<typeof fetch>) =>
+      new Headers(init?.headers).get("Authorization");
+    const withRefresh = (result: RefreshAccessTokenResult) =>
+      setupAuthInterceptor({
+        refreshAccessToken: async () => result,
+        setAuthInfo: vi.fn(),
+        signOut: vi.fn(),
+        forbiddenNotice: vi.fn(),
+      });
+
+    it("토큰을 갱신하면 새 토큰으로 한 번만 다시 보낸다", async () => {
+      withRefresh({ status: "refreshed", accessToken: "fresh" });
+      const fetchMock = vi
+        .fn<typeof fetch>()
+        .mockResolvedValueOnce(expired())
+        .mockResolvedValueOnce(
+          sseResponse([
+            new TextEncoder().encode(
+              'data: {"type":"done","status":"ANSWERED"}\n\n'
+            ),
+          ])
+        );
+      vi.stubGlobal("fetch", fetchMock);
+
+      expect(await stream()).toEqual([{ type: "done", status: "ANSWERED" }]);
+      expect(fetchMock.mock.calls.map(authorizationOf)).toEqual([
+        "Bearer token",
+        "Bearer fresh",
+      ]);
+    });
+
+    it("갱신에 실패하면 다시 보내지 않고 오류를 던진다", async () => {
+      withRefresh({ status: "unauthorized" });
+      const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(expired());
+      vi.stubGlobal("fetch", fetchMock);
+
+      const error = await stream().catch((caught: unknown) => caught);
+
+      expect(error).toBeInstanceOf(AgentRequestError);
+      expect(error).toMatchObject({ status: 419 });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
     });
   });
 });

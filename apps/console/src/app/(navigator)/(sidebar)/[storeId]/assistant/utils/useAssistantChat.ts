@@ -59,7 +59,10 @@ export default function useAssistantChat(storeId: string) {
         error instanceof AgentRequestError
           ? error.message
           : HTTP_ERROR_FALLBACK_MESSAGE;
-      updateTurn(id, (turn) => ({ ...turn, error: text, done: true }));
+      // done을 받은 뒤 연결이 끊긴 경우는 이미 끝난 턴이라 오류를 붙이지 않는다.
+      updateTurn(id, (turn) =>
+        turn.done ? turn : { ...turn, error: text, done: true }
+      );
     } finally {
       if (abortRef.current === controller) {
         abortRef.current = null;

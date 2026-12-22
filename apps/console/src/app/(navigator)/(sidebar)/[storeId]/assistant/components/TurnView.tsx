@@ -31,9 +31,10 @@ export default function TurnView({ storeId, turn }: TurnViewProps) {
             <ol className="flex flex-col gap-1.5 pl-1">
               {steps.map((step) => (
                 <li key={step.callId} className="flex items-center gap-2">
-                  {step.ok === null ? (
+                  {/* 결과 없이 끝난 단계(서버 오류·연결 끊김)는 실패로 보인다 */}
+                  {step.ok === null && !done ? (
                     <Spinner className="size-4" />
-                  ) : step.ok ? (
+                  ) : step.ok === true ? (
                     <CircleCheck className="size-4 text-emerald-600" />
                   ) : (
                     <CircleAlert className="size-4 text-amber-600" />
