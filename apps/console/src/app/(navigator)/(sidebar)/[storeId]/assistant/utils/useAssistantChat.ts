@@ -19,6 +19,8 @@ export default function useAssistantChat(storeId: string) {
   const [threadId, setThreadId] = useState<string | null>(null);
   const [isStreaming, setIsStreaming] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+  // 화면 안에서만 쓰는 id. crypto.randomUUID는 HTTP(LAN 접속 기기)에서 없다
+  const nextIdRef = useRef(0);
 
   // 화면을 떠나면 진행 중인 요청을 끊는다. 서버는 모델 호출까지 취소한다.
   useEffect(() => () => abortRef.current?.abort(), []);
@@ -30,7 +32,7 @@ export default function useAssistantChat(storeId: string) {
 
   const send = async (message: string) => {
     if (isStreaming) return;
-    const id = crypto.randomUUID();
+    const id = String((nextIdRef.current += 1));
     const controller = new AbortController();
     abortRef.current = controller;
     setTurns((current) => [...current, newTurn(id, message)]);

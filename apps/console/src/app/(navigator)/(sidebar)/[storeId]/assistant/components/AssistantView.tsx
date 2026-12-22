@@ -51,9 +51,11 @@ export default function AssistantView() {
         </ol>
       )}
 
-      {/* 답변 조각마다 읽히지 않도록, 실행이 끝났을 때만 바뀌는 문구로 알린다. */}
+      {/* 답변 조각마다 읽히지 않도록, 실행이 끝났을 때만 바뀌는 문구로 알린다. 실패는 TurnView의 alert가 알린다. */}
       <p role="status" className="sr-only">
-        {turns.length > 0 && !isStreaming ? "도우미가 답변을 마쳤습니다." : ""}
+        {!isStreaming && turns.length > 0 && !turns[turns.length - 1]?.error
+          ? "도우미가 답변을 마쳤습니다."
+          : ""}
       </p>
 
       <form
